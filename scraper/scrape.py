@@ -1,0 +1,397 @@
+"""closet 新品抓取：从各品牌官网（Shopify 公开商品接口）抓取女装新品，输出 data/products.json。
+
+每天由 GitHub Actions 运行一次。只读取公开商品信息（名称、价格、颜色、图片链接、商品页链接），
+不下载、不转存图片本身。
+"""
+import html
+import json
+import os
+import re
+import sys
+import time
+from datetime import datetime, timezone
+
+import requests
+
+UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
+      "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
+H = {"User-Agent": UA, "Accept": "application/json", "Accept-Language": "ja-JP,ja;q=0.9,en;q=0.8"}
+
+# 品牌 -> (店铺地址, 风格分组, 风格关键词)
+SHOPIFY = {
+    "The Row": ("https://www.therow.com", "D", "极简高级"),
+    "Toteme": ("https://toteme.com", "D", "北欧极简"),
+    "Khaite": ("https://khaite.com", "D", "极简高级"),
+    "Akris": ("https://akris.com", "D", "极简优雅"),
+    "Emilia Wickstead": ("https://emiliawickstead.com", "B", "英式优雅"),
+    "Karl Lagerfeld": ("https://www.karllagerfeld.com", "C", "时髦利落"),
+    "Jill Stuart": ("https://mix.tokyo", "B", "甜美少女"),
+}
+# Jill Stuart 的店铺是 MIX.Tokyo，只要 JILL STUART 系列
+VENDOR_FILTER = {"Jill Stuart": re.compile(r"jill", re.I)}
+
+MAX_PAGES = 4          # 每家最多 4×250 件
+KEEP_PER_BRAND = 80    # 每家保留最新的 80 件
+
+# ---------- 分类 ----------
+CATEGORY_RULES = [
+    ("DRESS", r"\bdress|gown|jumpsuit|ワンピース|ドレス"),
+    ("SKIRT", r"\bskirt|スカート"),
+    ("COAT", r"\bcoat|jacket|blazer|trench|parka|gilet|vest|cape|outerwear|bomber|anorak|コート|ジャケット"),
+    ("PANTS", r"\bpant|trouser|\bjeans?\b|\bshorts\b|legging|culotte|パンツ|ショーツ"),
+    ("SHIRT", r"\bshirt|blouse|シャツ|ブラウス"),
+    ("TOP", r"\bknit|sweater|cardigan|pullover|jumper|top\b|tops\b|tee\b|t-shirt|tank|polo|bodysuit|camisole|turtleneck|hoodie|sweatshirt|ニット|カーディガン|トップス|カットソー"),
+    ("BAG", r"\bbag|\btote|clutch|pouch|purse|crossbody|backpack|wallet|バッグ|トート|ポーチ|財布"),
+    ("ACCESSORY", r"earring|necklace|bracelet|ring\b|jewel|belt|scarf|stole|hat\b|cap\b|beanie|glove|sunglass|hair|brooch|charm|keyring|key ring|socks?\b|tights|アクセサリー|ピアス|イヤリング|ネックレス|ベルト|ストール|マフラー|帽子"),
+]
+SKIP = re.compile(r"shoe|boot|sandal|sneaker|loafer|mule|pump|heel|slipper|flat\b|fragrance|perfume|candle|gift card|giftcard|e-gift|home|cushion|throw|blanket|swim|bikini|lingerie|bra\b|brief|パンプス|ブーツ|サンダル|スニーカー|靴", re.I)
+MENS = re.compile(r"\b(men|mens|men's|homme|uomo)\b", re.I)
+WOMENS = re.compile(r"\b(women|womens|women's|woman|femme|donna|ladies)\b", re.I)
+
+KIND_ZH = [
+    (r"trench", "风衣"), (r"blazer", "西装外套"), (r"parka|anorak", "派克大衣"), (r"bomber", "飞行员夹克"),
+    (r"gilet|vest", "马甲"), (r"cape", "斗篷"), (r"coat", "大衣"), (r"jacket", "夹克"),
+    (r"cardigan", "开衫"), (r"turtleneck", "高领毛衣"), (r"sweater|pullover|jumper|knit", "针织衫"),
+    (r"sweatshirt|hoodie", "卫衣"), (r"t-shirt|tee\b", "T恤"), (r"tank|camisole", "吊带背心"), (r"polo", "Polo衫"),
+    (r"bodysuit", "连体衣"), (r"blouse", "衬衫"), (r"shirt", "衬衫"), (r"top", "上衣"),
+    (r"jumpsuit", "连体裤"), (r"gown", "礼服裙"), (r"maxi", "长裙"), (r"midi", "中长裙"), (r"mini", "短裙"), (r"dress", "连衣裙"),
+    (r"pleat", "百褶裙"), (r"skirt", "半身裙"),
+    (r"jean|denim", "牛仔裤"), (r"short", "短裤"), (r"legging", "打底裤"), (r"wide", "阔腿裤"), (r"trouser|pant", "长裤"),
+    (r"tote", "托特包"), (r"clutch", "手拿包"), (r"crossbody|shoulder", "斜挎包"), (r"backpack", "双肩包"), (r"pouch", "小袋"), (r"wallet", "钱包"), (r"bag", "手袋"),
+    (r"earring", "耳环"), (r"necklace", "项链"), (r"bracelet", "手镯"), (r"ring\b", "戒指"), (r"belt", "腰带"),
+    (r"scarf|stole", "围巾"), (r"hat\b|cap\b|beanie", "帽子"), (r"glove", "手套"), (r"sunglass", "墨镜"), (r"hair", "发饰"),
+]
+CAT_ZH = {"SHIRT": "衬衫", "TOP": "上衣", "DRESS": "连衣裙", "SKIRT": "半身裙", "PANTS": "裤子", "COAT": "外套", "BAG": "包包", "ACCESSORY": "配饰"}
+
+MATERIAL_ZH = [
+    (r"cashmere|カシミヤ", "羊绒"), (r"alpaca", "羊驼毛"), (r"mohair", "马海毛"), (r"merino", "美利奴羊毛"),
+    (r"wool|ウール", "羊毛"), (r"silk|シルク", "真丝"), (r"linen|リネン", "亚麻"), (r"leather|レザー", "皮革"),
+    (r"suede|スエード", "麂皮"), (r"denim|デニム", "牛仔布"), (r"tweed|ツイード", "粗花呢"), (r"velvet|ベルベット", "丝绒"),
+    (r"satin|サテン", "缎面"), (r"lace|レース", "蕾丝"), (r"poplin", "府绸"), (r"crepe", "绉纱"), (r"jersey", "针织"),
+    (r"viscose|rayon|レーヨン", "粘胶"), (r"cotton|コットン", "棉"), (r"nylon|ナイロン", "尼龙"), (r"polyester|ポリエステル", "聚酯纤维"),
+    (r"shearling", "羊羔毛"), (r"down\b", "羽绒"), (r"canvas|キャンバス", "帆布"), (r"tulle|チュール", "网纱"), (r"chiffon|シフォン", "雪纺"), (r"georgette", "乔其纱"), (r"boucl", "毛圈呢"), (r"knit|ニット", "针织"),
+]
+FIT_ZH = [
+    (r"oversize", "廓形"), (r"relaxed|loose|wide", "宽松"), (r"slim|fitted|skinny", "修身"), (r"cropped", "短款"),
+    (r"longline|long\b|maxi", "长款"), (r"midi", "中长"), (r"high[- ]waist", "高腰"), (r"wrap", "裹身"),
+    (r"double[- ]breasted", "双排扣"), (r"single[- ]breasted", "单排扣"), (r"belted", "收腰"),
+]
+DETAIL_ZH = [
+    (r"v-?neck", "V领"), (r"crew ?neck|round neck", "圆领"), (r"turtleneck|roll neck|mock neck", "高领"),
+    (r"collar", "翻领"), (r"hood", "连帽"), (r"button", "纽扣"), (r"zip", "拉链"), (r"pleat", "褶裥"),
+    (r"pocket", "口袋"), (r"puff sleeve|puffed", "泡泡袖"), (r"ruffle|frill", "荷叶边"), (r"bow\b", "蝴蝶结"),
+    (r"fringe", "流苏"), (r"stripe", "条纹"), (r"check|plaid|tartan", "格纹"), (r"floral|flower", "碎花"),
+    (r"embroider", "刺绣"), (r"sleeveless", "无袖"), (r"long sleeve", "长袖"), (r"short sleeve", "短袖"), (r"slit", "开衩"),
+]
+
+# ---------- 颜色 ----------
+COLORS = [  # (正则, 中文, hex)
+    (r"off[- ]?white|ivory|ecru|cream|chalk|bone|vanilla|オフホワイト|アイボリー", "米白色", "#EFE8DA"),
+    (r"white|ホワイト", "白色", "#F4F2EE"),
+    (r"black|noir|nero|ブラック", "黑色", "#232120"),
+    (r"charcoal|anthracite|graphite", "炭灰色", "#4A4846"),
+    (r"grey|gray|grigio|silver|グレー", "灰色", "#A6A3A0"),
+    (r"navy|midnight|marine|ネイビー", "藏青色", "#283246"),
+    (r"camel|キャメル", "驼色", "#C19A6B"),
+    (r"beige|sand|oat|oatmeal|stone|taupe|greige|ベージュ", "米色", "#D6C7AE"),
+    (r"khaki|olive|army|moss|カーキ", "卡其绿", "#7C7A52"),
+    (r"chocolate|espresso|brown|cocoa|coffee|mocha|tobacco|ブラウン", "棕色", "#6B4A35"),
+    (r"tan|cognac|caramel|toffee", "焦糖色", "#A8744A"),
+    (r"burgundy|bordeaux|wine|oxblood|merlot|ボルドー", "酒红色", "#6E2232"),
+    (r"red|rouge|scarlet|cherry|レッド", "红色", "#B5332E"),
+    (r"pink|rose|blush|fuchsia|magenta|ピンク", "粉色", "#E2B4BA"),
+    (r"orange|rust|terracotta|オレンジ", "橙色", "#D0703A"),
+    (r"yellow|lemon|butter|mustard|イエロー", "黄色", "#E2C35A"),
+    (r"green|emerald|sage|mint|グリーン", "绿色", "#5E8A62"),
+    (r"light blue|sky|powder|baby blue|サックス", "浅蓝色", "#A9C1DA"),
+    (r"denim|indigo", "牛仔蓝", "#4F6A8E"),
+    (r"blue|cobalt|azure|ブルー", "蓝色", "#3E5E9A"),
+    (r"purple|lilac|lavender|violet|mauve|plum|パープル", "紫色", "#8E7AA6"),
+    (r"gold|ゴールド", "金色", "#C9A54A"),
+    (r"multi|print|floral|stripe|check", "花色", "#C8B8A8"),
+]
+
+
+def color_info(name):
+    n = (name or "").lower()
+    for rx, zh, hx in COLORS:
+        if re.search(rx, n):
+            return zh, hx
+    return name or "默认", "#CDBFAE"
+
+
+COLOR_WORD = re.compile("|".join(rx for rx, _, _ in COLORS), re.I)
+
+
+def title_color(title):
+    """没有颜色选项时，从商品名里找颜色：「Wool coat black」「Dress in Light Blue Crepe」"""
+    m = re.search(r"\bin ([A-Za-z][A-Za-z &/-]{2,40})$", title)
+    if m and COLOR_WORD.search(m.group(1)):
+        return m.group(1).strip()
+    words = re.findall(r"[A-Za-z/-]+", title)
+    tail = []
+    for w in reversed(words):
+        if COLOR_WORD.fullmatch(w.split("/")[0]) or all(COLOR_WORD.fullmatch(x) for x in w.split("/") if x):
+            tail.insert(0, w)
+        else:
+            break
+    return " ".join(tail)
+
+
+def base_title(title):
+    t = re.sub(r"\s+in [A-Za-z][A-Za-z &/-]{2,40}$", "", title)
+    words = t.split()
+    while words and all(COLOR_WORD.fullmatch(x) for x in re.split(r"[/-]", words[-1].lower()) if x):
+        words.pop()
+    return " ".join(words).strip().lower()
+
+
+def merge_colorways(items):
+    """把同款不同色（官网拆成多件商品的）合并成一件"""
+    groups, order = {}, []
+    for it in items:
+        if len(it["colors"]) != 1 or not it["colors"][0]["nameEn"]:
+            key = ("id", it["id"])
+        else:
+            key = (it["brand"], it["category"], base_title(it["name"]))
+        if key in groups:
+            g = groups[key]
+            if all(c["nameEn"].lower() != it["colors"][0]["nameEn"].lower() for c in g["colors"]) and len(g["colors"]) < 6:
+                g["colors"].append(it["colors"][0])
+            g["publishedAt"] = max(g["publishedAt"], it["publishedAt"])
+        else:
+            groups[key] = it
+            order.append(key)
+    return [groups[k] for k in order]
+
+
+def first_match(rules, text, default=""):
+    for rx, zh in rules:
+        if re.search(rx, text, re.I):
+            return zh
+    return default
+
+
+def all_matches(rules, text, limit=4):
+    seen = []
+    for rx, zh in rules:
+        if re.search(rx, text, re.I) and zh not in seen:
+            seen.append(zh)
+        if len(seen) >= limit:
+            break
+    return seen
+
+
+def clean_html(s):
+    s = re.sub(r"<[^>]+>", " ", s or "")
+    return re.sub(r"\s+", " ", html.unescape(s)).strip()
+
+
+def sized(src, w=700):
+    if not src:
+        return None
+    if src.startswith("//"):
+        src = "https:" + src
+    return src + ("&" if "?" in src else "?") + f"width={w}"
+
+
+def categorize(p):
+    title = p.get("title") or ""
+    ptype = p.get("product_type") or ""
+    if SKIP.search(ptype) or SKIP.search(title):
+        return None
+    # 商品名最具体，先看商品名，再看商品类型和标签
+    for src in (title, ptype, " ".join(p.get("tags") or [])):
+        for cat, rx in CATEGORY_RULES:
+            if re.search(rx, src, re.I):
+                return cat
+    return None
+
+
+def is_womens(p):
+    text = " ".join([p.get("product_type") or "", " ".join(p.get("tags") or []), p.get("title") or ""])
+    if WOMENS.search(text):
+        return True
+    return not MENS.search(text)
+
+
+def color_options(p):
+    opts = p.get("options") or []
+    idx = None
+    for o in opts:
+        if re.search(r"colou?r|カラー|色", o.get("name", ""), re.I):
+            idx = o.get("position")
+            break
+    images = p.get("images") or []
+    if idx is None:
+        img = images[0]["src"] if images else None
+        return [{"nameEn": "", "image": img}]
+    key = f"option{idx}"
+    out, seen = [], {}
+    for v in p.get("variants") or []:
+        cname = v.get(key)
+        if not cname or cname in seen:
+            continue
+        vids = {x["id"] for x in p["variants"] if x.get(key) == cname}
+        img = None
+        if v.get("featured_image"):
+            img = v["featured_image"].get("src")
+        if not img:
+            for im in images:
+                if vids & set(im.get("variant_ids") or []):
+                    img = im["src"]
+                    break
+        if not img:
+            slug = re.sub(r"[^a-z0-9]", "", cname.lower())
+            for im in images:
+                if slug and slug in re.sub(r"[^a-z0-9]", "", (im.get("src") or "").lower()):
+                    img = im["src"]
+                    break
+        seen[cname] = True
+        out.append({"nameEn": cname, "image": img})
+    if images:
+        for o in out:
+            o["image"] = o["image"] or images[0]["src"]
+    return out[:6]
+
+
+def to_epoch_ms(s):
+    try:
+        return int(datetime.fromisoformat(s.replace("Z", "+00:00")).timestamp() * 1000)
+    except Exception:  # noqa: BLE001
+        return 0
+
+
+def scrape_shopify(brand, base, group, style):
+    s = requests.Session()
+    s.headers.update(H)
+    currency = None
+    try:
+        currency = s.get(base + "/cart.js", timeout=20).json().get("currency")
+    except Exception:  # noqa: BLE001
+        pass
+    raw = []
+    for page in range(1, MAX_PAGES + 1):
+        r = s.get(f"{base}/products.json", params={"limit": 250, "page": page}, timeout=30)
+        r.raise_for_status()
+        items = r.json().get("products", [])
+        raw.extend(items)
+        if len(items) < 250:
+            break
+        time.sleep(1.5)
+    vf = VENDOR_FILTER.get(brand)
+    out = []
+    for p in raw:
+        if vf and not vf.search(p.get("vendor") or ""):
+            continue
+        if not is_womens(p):
+            continue
+        cat = categorize(p)
+        if not cat:
+            continue
+        variants = p.get("variants") or []
+        if not variants or not any(v.get("available", True) for v in variants):
+            continue
+        try:
+            price = round(float(variants[0].get("price") or 0))
+        except ValueError:
+            price = 0
+        body = clean_html(p.get("body_html"))[:600]
+        text = " ".join([p.get("title") or "", body])
+        colors = []
+        for c in color_options(p):
+            name_en = c["nameEn"] or title_color(p.get("title") or "")
+            zh, hx = color_info(name_en)
+            colors.append({"name": zh if name_en else "默认", "nameEn": name_en, "hex": hx, "image": sized(c["image"])})
+        if not colors or not colors[0]["image"]:
+            continue
+        # 同一中文颜色名去重（例如两种黑色），保留第一张图
+        uniq, names = [], set()
+        for c in colors:
+            label = c["name"] if c["name"] not in names else f'{c["name"]}（{c["nameEn"]}）'
+            names.add(c["name"])
+            uniq.append({**c, "name": label})
+        published = p.get("published_at") or p.get("created_at") or ""
+        kind = first_match(KIND_ZH, p.get("title") or "", "") or first_match(KIND_ZH, p.get("product_type") or "", CAT_ZH[cat])
+        out.append({
+            "id": int(p["id"]),
+            "brand": brand,
+            "group": group,
+            "category": cat,
+            "name": p.get("title") or "",
+            "kind": kind,
+            "style": style,
+            "material": first_match(MATERIAL_ZH, p.get("title") or "", "") or first_match(MATERIAL_ZH, body, ""),
+            "fit": " · ".join(all_matches(FIT_ZH, p.get("title") or "", 2) or all_matches(FIT_ZH, body, 2)),
+            "details": " · ".join(all_matches(DETAIL_ZH, text, 4)),
+            "colors": uniq,
+            "price": price or None,
+            "currency": currency or "",
+            "url": f"{base}/products/{p.get('handle')}",
+            "releaseDate": published[:10] or None,
+            "publishedAt": to_epoch_ms(published),
+        })
+    out.sort(key=lambda x: x["publishedAt"], reverse=True)
+    out = merge_colorways(out)
+    return out[:KEEP_PER_BRAND]
+
+
+def main():
+    products, status = [], {}
+    for brand, (base, group, style) in SHOPIFY.items():
+        try:
+            items = scrape_shopify(brand, base, group, style)
+            products.extend(items)
+            status[brand] = {"ok": True, "count": len(items)}
+            print(f"{brand}: {len(items)}")
+        except Exception as e:  # noqa: BLE001
+            status[brand] = {"ok": False, "count": 0, "error": f"{type(e).__name__}: {e}"[:200]}
+            print(f"{brand}: FAILED {e}", file=sys.stderr)
+        time.sleep(2)
+    # 某家失败时沿用上一次的数据，避免整家消失
+    prev_path = "data/products.json"
+    if os.path.exists(prev_path):
+        try:
+            prev = json.load(open(prev_path, encoding="utf-8"))
+            for brand, st in status.items():
+                if not st["ok"]:
+                    kept = [p for p in prev.get("products", []) if p["brand"] == brand]
+                    products.extend(kept)
+                    st["count"] = len(kept)
+                    st["stale"] = True
+        except Exception:  # noqa: BLE001
+            pass
+    data = {
+        "version": 1,
+        "generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "brands": status,
+        "products": products,
+    }
+    os.makedirs("data", exist_ok=True)
+    with open(prev_path, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
+    total = len(products)
+    summary = f"## closet 抓取\n\n共 {total} 件\n\n" + "\n".join(
+        f"- {b}: {s['count']}" + ("（抓取失败，沿用上次数据）" if s.get("stale") else "") + (f" ({s.get('error')})" if not s["ok"] else "")
+        for b, s in status.items())
+    from collections import Counter
+    for b in status:
+        its = [x for x in products if x["brand"] == b]
+        if not its:
+            continue
+        cats = Counter(x["category"] for x in its)
+        cur = Counter(x["currency"] for x in its)
+        summary += f"\n\n**{b}** {dict(cur)} {dict(cats)}\n"
+        for x in its[:3]:
+            summary += (f"\n- {x['releaseDate']} {x['name']} / {x['category']} / {x['price']} / "
+                        f"{x['kind']}·{x['material']}·{x['fit']}·{x['details']} / "
+                        + ", ".join(c['name'] + '(' + c['nameEn'] + ')' for c in x['colors']) + f" / img={'Y' if x['colors'][0]['image'] else 'N'}")
+    print(summary)
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        open(os.environ["GITHUB_STEP_SUMMARY"], "a").write(summary + "\n")
+    if total == 0:
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()
