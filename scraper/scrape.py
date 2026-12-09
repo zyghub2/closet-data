@@ -349,7 +349,8 @@ def scrape_shopify(brand, base, group, style, collections=None, source="official
         if womens_only:
             if looks_mens(p):
                 continue
-            if brand in ITALIST_STRICT and not WOMENS_BODY.search(clean_html(p.get("body_html")) + " " + (p.get("title") or "")):
+            if brand in ITALIST_STRICT and not WOMENS_BODY.search(clean_html(p.get("body_html")) + " " + (p.get("title") or "")) \
+                    and not re.search(r"dress|skirt", p.get("title") or "", re.I):
                 continue
         elif not is_womens(p, brand):
             continue
