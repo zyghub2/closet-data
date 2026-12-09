@@ -27,6 +27,22 @@ SHOPIFY = {
     "Karl Lagerfeld": ("https://www.karllagerfeld.com", "C", "时髦利落"),
     "Jill Stuart": ("https://mix.tokyo", "B", "甜美少女"),
 }
+# 官网拦截的品牌，改从 italist（意大利多品牌买手电商）的女装分区抓。价格和链接是 italist 的。
+ITALIST = "https://www.italist.com"
+ITALIST_BRANDS = {
+    # 品牌: (italist 女装分区, 风格分组, 风格关键词)
+    "Ralph Lauren": (["ralph-lauren-collection-women", "ralph-lauren-women", "polo-ralph-lauren-women"], "A", "美式学院"),
+    "Coach": (["coach-women"], "A", "美式复古"),
+    "Dior": (["dior-women"], "B", "法式优雅"),
+    "Vivienne Westwood": (["vivienne-westwood-women"], "C", "复古朋克"),
+    "Celine": (["celine-women"], "C", "法式复古"),
+    "Max Mara": (["max-mara-women", "s-max-mara-women", "sportmax-women", "weekend-max-mara-women"], "D", "极简高级"),
+    "Brunello Cucinelli": (["brunello-cucinelli-women"], "D", "静奢"),
+    "Jil Sander": (["jil-sander-women"], "D", "极简"),
+    "Loro Piana": (["loro-piana-women"], "D", "静奢"),
+}
+ITALIST_KEEP = 60
+
 # Jill Stuart 的店铺是 MIX.Tokyo，只要 JILL STUART 系列
 VENDOR_FILTER = {"Jill Stuart": re.compile(r"jill", re.I)}
 
@@ -125,6 +141,9 @@ COLOR_WORD = re.compile("|".join(rx for rx, _, _ in COLORS), re.I)
 
 def title_color(title):
     """没有颜色选项时，从商品名里找颜色：「Wool coat black」「Dress in Light Blue Crepe」"""
+    m = re.search(r"\s[—–]\s*([^—–]{2,40})$", title)
+    if m:
+        return m.group(1).strip()
     m = re.search(r"\bin ([A-Za-z][A-Za-z &/-]{2,40})$", title)
     if m and COLOR_WORD.search(m.group(1)):
         return m.group(1).strip()
@@ -139,7 +158,8 @@ def title_color(title):
 
 
 def base_title(title):
-    t = re.sub(r"\s+in [A-Za-z][A-Za-z &/-]{2,40}$", "", title)
+    t = re.sub(r"\s[—–]\s*[^—–]{2,40}$", "", title)
+    t = re.sub(r"\s+in [A-Za-z][A-Za-z &/-]{2,40}$", "", t)
     words = t.split()
     while words and all(COLOR_WORD.fullmatch(x) for x in re.split(r"[/-]", words[-1].lower()) if x):
         words.pop()
@@ -262,7 +282,7 @@ def to_epoch_ms(s):
         return 0
 
 
-def scrape_shopify(brand, base, group, style):
+def scrape_shopify(brand, base, group, style, collections=None, source="official", keep=KEEP_PER_BRAND, womens_only=False):
     s = requests.Session()
     s.headers.update(H)
     currency = None
@@ -270,21 +290,27 @@ def scrape_shopify(brand, base, group, style):
         currency = s.get(base + "/cart.js", timeout=20).json().get("currency")
     except Exception:  # noqa: BLE001
         pass
-    raw = []
-    for page in range(1, MAX_PAGES + 1):
-        r = s.get(f"{base}/products.json", params={"limit": 250, "page": page}, timeout=30)
-        r.raise_for_status()
-        items = r.json().get("products", [])
-        raw.extend(items)
-        if len(items) < 250:
-            break
-        time.sleep(1.5)
+    raw, seen_ids = [], set()
+    for path in ([f"/collections/{c}" for c in collections] if collections else [""]):
+        for page in range(1, (2 if collections else MAX_PAGES) + 1):
+            r = s.get(f"{base}{path}/products.json", params={"limit": 250, "page": page}, timeout=30)
+            if r.status_code == 404:
+                break
+            r.raise_for_status()
+            items = r.json().get("products", [])
+            for it in items:
+                if it["id"] not in seen_ids:
+                    seen_ids.add(it["id"])
+                    raw.append(it)
+            time.sleep(1.5)
+            if len(items) < 250:
+                break
     vf = VENDOR_FILTER.get(brand)
     out = []
     for p in raw:
         if vf and not vf.search(p.get("vendor") or ""):
             continue
-        if not is_womens(p):
+        if not womens_only and not is_womens(p):
             continue
         cat = categorize(p)
         if not cat:
@@ -318,7 +344,7 @@ def scrape_shopify(brand, base, group, style):
             "brand": brand,
             "group": group,
             "category": cat,
-            "name": p.get("title") or "",
+            "name": strip_brand(p.get("title") or "", p.get("vendor") or brand),
             "kind": kind,
             "style": style,
             "material": first_match(MATERIAL_ZH, p.get("title") or "", "") or first_match(MATERIAL_ZH, body, ""),
@@ -328,12 +354,21 @@ def scrape_shopify(brand, base, group, style):
             "price": price or None,
             "currency": currency or "",
             "url": f"{base}/products/{p.get('handle')}",
+            "source": source,
             "releaseDate": published[:10] or None,
             "publishedAt": to_epoch_ms(published),
         })
     out.sort(key=lambda x: x["publishedAt"], reverse=True)
     out = merge_colorways(out)
-    return out[:KEEP_PER_BRAND]
+    return out[:keep]
+
+
+def strip_brand(title, vendor):
+    """italist 的商品名带品牌前缀：「Max Mara Gradi Coat — Beige」→「Gradi Coat — Beige」"""
+    for v in sorted({vendor, "Polo Ralph Lauren", "Ralph Lauren Collection", "Ralph Lauren", "S Max Mara", "Sportmax", "'S Max Mara", "Weekend Max Mara", "Max Mara"}, key=len, reverse=True):
+        if v and title.lower().startswith(v.lower() + " "):
+            return title[len(v) + 1:]
+    return title
 
 
 def main():
@@ -346,6 +381,17 @@ def main():
             print(f"{brand}: {len(items)}")
         except Exception as e:  # noqa: BLE001
             status[brand] = {"ok": False, "count": 0, "error": f"{type(e).__name__}: {e}"[:200]}
+            print(f"{brand}: FAILED {e}", file=sys.stderr)
+        time.sleep(2)
+    for brand, (cols, group, style) in ITALIST_BRANDS.items():
+        try:
+            items = scrape_shopify(brand, ITALIST, group, style, collections=cols, source="italist",
+                                   keep=ITALIST_KEEP, womens_only=True)
+            products.extend(items)
+            status[brand] = {"ok": True, "count": len(items), "source": "italist"}
+            print(f"{brand} (italist): {len(items)}")
+        except Exception as e:  # noqa: BLE001
+            status[brand] = {"ok": False, "count": 0, "source": "italist", "error": f"{type(e).__name__}: {e}"[:200]}
             print(f"{brand}: FAILED {e}", file=sys.stderr)
         time.sleep(2)
     # 某家失败时沿用上一次的数据，避免整家消失
