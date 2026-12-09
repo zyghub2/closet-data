@@ -1,1113 +1,290 @@
 {
- "max-mara": {
-  "n": 250,
-  "cart": "{\"token\":\"ad43a1972c12431070e87c776b11bc67\",\"note\":null,\"attributes\":{},\"original_total_price\":0,\"total_price\":0,\"total_discount\":0,\"total_weight\":0.0,\"item_count\":0,\"items\":[],\"requires_shipping\":false,\"currency\":\"USD\",\"items_subtotal_price\":0,\"cart_level_discount_applications\":[],\"discount_codes\":",
-  "sample": [
-   {
-    "title": "Max Mara Gradi Coat — Beige",
-    "handle": "max-mara-coat-beige-306251",
-    "vendor": "Max Mara",
-    "product_type": "Coats",
-    "tags": [
-     "bfcm26",
-     "bfcm26-50",
-     "bgw::location::Italy - Bergamo",
-     "Brand::Max Mara",
-     "data-quality:auto-generated-title",
-     "enriched::v1",
-     "enrichment:unenriched",
-     "icg-managed",
-     "Imported",
-     "Vendor::BGW"
-    ],
-    "options": [
-     {
-      "name": "Size",
-      "position": 1,
-      "values": [
-       "IT38",
-       "IT40",
-       "IT42",
-       "IT44"
-      ]
-     }
-    ],
-    "published_at": "2026-06-11T19:50:11-04:00",
-    "created_at": "2026-06-11T06:52:02-04:00",
-    "variant0": {
-     "id": 47176651997323,
-     "title": "IT38",
-     "option1": "IT38",
-     "option2": null,
-     "option3": null,
-     "sku": "MA-324232-IT38",
-     "requires_shipping": true,
-     "taxable": true,
-     "featured_image": null,
-     "available": true,
-     "price": "3270.13",
-     "grams": 0,
-     "compare_at_price": "7108.97",
-     "position": 1,
-     "product_id": 8302601306251,
-     "created_at": "2026-06-11T06:52:03-04:00",
-     "updated_at": "2026-12-09T11:20:44-05:00"
-    },
-    "img0": "https://cdn.shopify.com/s/files/1/0705/3525/0059/files/10859658.jpg?v=1781175126",
-    "body": "<p>Washed cashmere defines this Max Mara Gradi coat, a relaxed yet refined silhouette with dropped shoulders and a generous cocoon cut. The piece features a drawstring-adjustable hood, full zip front closure, side pockets, and unlined construction that emphasises the natural texture of the fibre. Lo"
-   },
-   {
-    "title": "Max Mara Oreste Blazer — Black",
-    "handle": "max-mara-blazer-black-366347",
-    "vendor": "Max Mara",
-    "product_type": "Blazers",
-    "tags": [
-     "bfcm26",
-     "bfcm26-50",
-     "bgw::location::Italy - Bergamo",
-     "Brand::Max Mara",
-     "data-quality:auto-generated-title",
-     "enriched::v1",
-     "enrichment:unenriched",
-     "icg-managed",
-     "Imported",
-     "Vendor::BGW"
-    ],
-    "options": [
-     {
-      "name": "Size",
-      "position": 1,
-      "values": [
-       "IT38",
-       "IT40",
-       "IT42",
-       "IT44",
-       "IT46"
-      ]
-     }
-    ],
-    "published_at": "2026-06-11T19:53:09-04:00",
-    "created_at": "2026-06-11T06:51:42-04:00",
-    "variant0": {
-     "id": 47176611692683,
-     "title": "IT38",
-     "option1": "IT38",
-     "option2": null,
-     "option3": null,
-     "sku": "MA-324234-IT38",
-     "requires_shipping": true,
-     "taxable": true,
-     "featured_image": null,
-     "available": true,
-     "price": "995.96",
-     "grams": 0,
-     "compare_at_price": "2429.17",
-     "position": 1,
-     "product_id": 8302582366347,
-     "created_at": "2026-06-11T06:51:42-04:00",
-     "updated_at": "2026-12-09T11:20:44-05:00"
-    },
-    "img0": "https://cdn.shopify.com/s/files/1/0705/3525/0059/files/10859678.jpg?v=1781175106",
-    "body": "<p>Max Mara's Oreste blazer, tailored from luxurious stretch viscose with satin lapels, defines effortless elegance. The single-breasted silhouette features mirror lapels, tonal satin accents, structured shoulders, and functioning patch pockets that create a refined hourglass fit. A back split and l"
-   },
-   {
-    "title": "Max Mara Double-Faced Virgin Wool Coat — Camel",
-    "handle": "max-mara-coat-camel-0700673163",
-    "vendor": "Max Mara",
-    "product_type": "Coats",
-    "tags": [
-     "Brand::Max Mara",
-     "data-quality:auto-generated-title",
-     "enriched::v1",
-     "enrichment:unenriched",
-     "icg-managed",
-     "Imported",
-     "Vendor::MJT"
-    ],
-    "options": [
-     {
-      "name": "Size",
-      "position": 1,
-      "values": [
-       "42",
-       "38",
-       "36",
-       "40",
-       "34",
-       "44"
-      ]
-     }
-    ],
-    "published_at": "2026-10-27T08:09:00-04:00",
-    "created_at": "2026-10-24T09:08:54-04:00",
-    "variant0": {
-     "id": 50850238234763,
-     "title": "42",
-     "option1": "42",
-     "option2": null,
-     "option3": null,
-     "sku": "4846667519380161716813824",
-     "requires_shipping": true,
-     "taxable": true,
-     "featured_image": null,
-     "available": false,
-     "price": "923.87",
-     "grams": 0,
-     "compare_at_price": "1432.00",
-     "position": 1,
-     "product_id": 10370700673163,
-     "created_at": "2026-10-24T09:08:55-04:00",
-     "updated_at": "2026-12-09T11:20:44-05:00"
-    },
-    "img0": "https://cdn.shopify.com/s/files/1/0705/3525/0059/files/A26---max_20mara_20s---2629016121600SMMPENELOPE041.jpg?v=1792847338",
-    "body": "<p>Max Mara's double-faced virgin wool broadcloth coat exemplifies understated elegance with its open front and classic lapel collar. Long kimono sleeves with slit cuffs and welt side pockets provide refined proportion and practicality, while a central back slit enables ease of movement. The unlined"
-   },
-   {
-    "title": "Max Mara Cashmere Wrap Coat — Black",
-    "handle": "max-mara-coat-black-2663046283",
-    "vendor": "Max Mara",
-    "product_type": "Coats",
-    "tags": [
-     "Brand::Max Mara",
-     "data-quality:auto-generated-title",
-     "data-quality:missing-origin",
-     "enriched::v1",
-     "enrichment:unenriched",
-     "icg-managed",
-     "Imported",
-     "Vendor::MJT"
-    ],
-    "options": [
-     {
-      "name": "Size",
-      "position": 1,
-      "values": [
-       "38",
-       "46",
-       "44",
-       "42",
-       "40"
-      ]
-     }
-    ],
-    "published_at": "2026-11-16T10:01:11-05:00",
-    "created_at": "2026-11-10T22:55:08-05:00",
-    "variant0": {
-     "id": 51165453090955,
-     "title": "38",
-     "option1": "38",
-     "option2": null,
-     "option3": null,
-     "sku": "4846387517220929689092096",
-     "requires_shipping": true,
-     "taxable": true,
-     "featured_image": null,
-     "available": false,
-     "price": "1998.89",
-     "grams": 0,
-     "compare_at_price": "3298.17",
-     "position": 1,
-     "product_id": 10412663046283,
-     "created_at": "2026-11-10T22:55:08-05:00",
-     "updated_at": "2026-12-09T11:20:44-05:00"
-    },
-    "img0": "https://cdn.shopify.com/s/files/1/0705/3525/0059/files/A26---MaxMara_20Studio---2626016082600010.jpg?v=1794369310",
-    "body": "<p>Max Mara's wrap coat is tailored from 100% cashmere in a refined open-front silhouette with an adjustable detachable belt at the waist. Long kimono sleeves drape softly alongside a structured lapel collar, while tailored pick-stitching and vertical welt side pockets provide refined construction d"
-   },
-   {
-    "title": "Max Mara Wool and Silk Paisley Scarf — Brown",
-    "handle": "max-mara-scarf-brown-570187",
-    "vendor": "Max Mara",
-    "product_type": "Scarves",
-    "tags": [
-     "bfcm26",
-     "bfcm26-50",
-     "bgw::location::Italy - Bergamo",
-     "Brand::Max Mara",
-     "enriched::v1",
-     "enrichment:unenriched",
-     "icg-managed",
-     "Imported",
-     "Vendor::BGW"
-    ],
-    "options": [
-     {
-      "name": "Size",
-      "position": 1,
-      "values": [
-       "One Size"
-      ]
-     }
-    ],
-    "published_at": "2026-06-11T19:53:14-04:00",
-    "created_at": "2026-06-11T07:00:54-04:00",
-    "variant0": {
-     "id": 47177707094155,
-     "title": "One Size",
-     "option1": "One Size",
-     "option2": null,
-     "option3": null,
-     "sku": "MA330958BM",
-     "requires_shipping": true,
-     "taxable": true,
-     "featured_image": null,
-     "available": true,
-     "price": "303.54",
-     "grams": 0,
-     "compare_at_price": "722.72",
-     "position": 1,
-     "product_id": 8303053570187,
-     "created_at": "2026-06-11T07:00:55-04:00",
-     "updated_at": "2026-12-09T11:20:44-05:00"
-    },
-    "img0": "https://cdn.shopify.com/s/files/1/0705/3525/0059/files/10840092.jpg?v=1781175658",
-    "body": "<p>This Max Mara scarf blends 79% wool and 21% silk into a refined wrap with a tone-on-tone paisley jacquard pattern. The woven construction delivers luxurious drape and warmth, while frayed edges at the hem add textural detail. Sized for generous coverage, it pairs effortlessly with coats and dress"
-   },
-   {
-    "title": "Max Mara Wool-Cashmere Mouliné Sweater — Black",
-    "handle": "max-mara-sweater-black-6450777227",
-    "vendor": "Max Mara",
-    "product_type": "Sweaters",
-    "tags": [
-     "Brand::Max Mara",
-     "data-quality:auto-generated-title",
-     "enriched::v1",
-     "enrichment:unenriched",
-     "icg-managed",
-     "Imported",
-     "Vendor::MJT"
-    ],
-    "options": [
-     {
-      "name": "Size",
-      "position": 1,
-      "values": [
-       "M",
-       "S",
-       "L"
-      ]
-     }
-    ],
-    "published_at": "2026-10-23T12:49:16-04:00",
-    "created_at": "2026-08-05T07:39:42-04:00",
-    "variant0": {
-     "id": 48864131186827,
-     "title": "M",
-     "option1": "M",
-     "option2": null,
-     "option3": null,
-     "sku": "1402247455179381439201280",
-     "requires_shipping": true,
-     "taxable": true,
-     "featured_image": null,
-     "available": true,
-     "price": "529.34",
-     "grams": 0,
-     "compare_at_price": "873.41",
-     "position": 1,
-     "product_id": 8376450777227,
-     "created_at": "2026-08-05T07:39:42-04:00",
-     "updated_at": "2026-12-09T11:20:44-05:00"
-    },
-    "img0": "https://cdn.shopify.com/s/files/1/0705/3525/0059/files/1215528.jpg?v=1787062831",
-    "body": "<p>Max Mara crafts this refined turtleneck from a luxurious blend of 67% wool, 29% cashmere, 3% polyamide, and 1% elastane. The finely knitted construction delivers a smooth handfeel with a subtle heathered mouliné effect, combining lightweight warmth with understated sophistication. Designed for la"
-   }
+ "slugs": {
+  "women-polo-ralph-lauren": [
+   200,
+   0
   ],
-  "types": [
-   "Baseball Caps",
-   "Belt Bags",
-   "Belts",
-   "Bermudas",
-   "Blazers",
-   "Blouses",
-   "Boots",
-   "Cardigans",
-   "Clothing",
-   "Coats",
-   "Down Jackets",
-   "Dresses",
-   "Gloves",
-   "Jackets",
-   "Joggers",
-   "Overshirts",
-   "Pant Suits",
-   "Pants",
-   "Polo Tops",
-   "Scarves",
-   "Shawls",
-   "Shirts",
-   "Shoulder Bags",
-   "Skirts",
-   "Sweaters",
-   "Sweatshirts",
-   "T-Shirts & Jerseys",
-   "T-shirts and Polos",
-   "Tank Tops",
-   "Top Handle Bags",
-   "Trench Coats",
-   "Trousers",
-   "Vests"
+  "polo-ralph-lauren-women": [
+   200,
+   207
   ],
-  "tags_sample": [
-   "Brand::Max Mara",
-   "Imported",
-   "Vendor::BGW",
-   "Vendor::CHN",
-   "Vendor::MJT",
-   "Vendor::SWT",
-   "Vendor::brandsgateway",
-   "bfcm26",
-   "bfcm26-50",
-   "bfcm26-60",
-   "bgw::location::Italy - Bergamo",
-   "bgw::location::Italy - Como",
-   "bgw::location::Italy - Pescara",
-   "data-quality:auto-generated-title",
-   "data-quality:missing-description",
-   "data-quality:missing-origin",
-   "data-quality:short-description",
-   "enriched::v1",
-   "enrichment:unenriched",
-   "hewi-eligible",
-   "icg-managed"
+  "womens-polo-ralph-lauren": [
+   200,
+   0
+  ],
+  "polo-ralph-lauren-womens": [
+   200,
+   0
+  ],
+  "polo-ralph-lauren/women": [
+   404,
+   0
+  ],
+  "polo-ralph-lauren/Women": [
+   404,
+   0
+  ],
+  "polo-ralph-lauren/womens": [
+   404,
+   0
+  ],
+  "women/polo-ralph-lauren": [
+   404,
+   0
+  ],
+  "women-celine": [
+   200,
+   0
+  ],
+  "celine-women": [
+   200,
+   155
+  ],
+  "womens-celine": [
+   200,
+   0
+  ],
+  "celine-womens": [
+   200,
+   0
+  ],
+  "celine/women": [
+   404,
+   0
+  ],
+  "celine/Women": [
+   404,
+   0
+  ],
+  "celine/womens": [
+   404,
+   0
+  ],
+  "women/celine": [
+   404,
+   0
+  ],
+  "women-dior": [
+   200,
+   0
+  ],
+  "dior-women": [
+   200,
+   33
+  ],
+  "womens-dior": [
+   200,
+   0
+  ],
+  "dior-womens": [
+   200,
+   0
+  ],
+  "dior/women": [
+   404,
+   0
+  ],
+  "dior/Women": [
+   404,
+   0
+  ],
+  "dior/womens": [
+   404,
+   0
+  ],
+  "women/dior": [
+   404,
+   0
+  ],
+  "women-jil-sander": [
+   200,
+   0
+  ],
+  "jil-sander-women": [
+   200,
+   250
+  ],
+  "womens-jil-sander": [
+   200,
+   0
+  ],
+  "jil-sander-womens": [
+   200,
+   0
+  ],
+  "jil-sander/women": [
+   404,
+   0
+  ],
+  "jil-sander/Women": [
+   404,
+   0
+  ],
+  "jil-sander/womens": [
+   404,
+   0
+  ],
+  "women/jil-sander": [
+   404,
+   0
+  ],
+  "women-brunello-cucinelli": [
+   200,
+   0
+  ],
+  "brunello-cucinelli-women": [
+   200,
+   250
+  ],
+  "womens-brunello-cucinelli": [
+   200,
+   0
+  ],
+  "brunello-cucinelli-womens": [
+   200,
+   0
+  ],
+  "brunello-cucinelli/women": [
+   404,
+   0
+  ],
+  "brunello-cucinelli/Women": [
+   404,
+   0
+  ],
+  "brunello-cucinelli/womens": [
+   404,
+   0
+  ],
+  "women/brunello-cucinelli": [
+   404,
+   0
+  ],
+  "women-vivienne-westwood": [
+   200,
+   0
+  ],
+  "vivienne-westwood-women": [
+   200,
+   250
+  ],
+  "womens-vivienne-westwood": [
+   200,
+   0
+  ],
+  "vivienne-westwood-womens": [
+   200,
+   0
+  ],
+  "vivienne-westwood/women": [
+   404,
+   0
+  ],
+  "vivienne-westwood/Women": [
+   404,
+   0
+  ],
+  "vivienne-westwood/womens": [
+   404,
+   0
+  ],
+  "women/vivienne-westwood": [
+   404,
+   0
+  ],
+  "women-loro-piana": [
+   200,
+   0
+  ],
+  "loro-piana-women": [
+   200,
+   10
+  ],
+  "womens-loro-piana": [
+   200,
+   0
+  ],
+  "loro-piana-womens": [
+   200,
+   0
+  ],
+  "loro-piana/women": [
+   404,
+   0
+  ],
+  "loro-piana/Women": [
+   404,
+   0
+  ],
+  "loro-piana/womens": [
+   404,
+   0
+  ],
+  "women/loro-piana": [
+   404,
+   0
   ]
  },
- "celine": {
-  "n": 171,
-  "cart": "{\"token\":\"156411f0c5e3e7bfa6fb0c2a9807c268\",\"note\":null,\"attributes\":{},\"original_total_price\":0,\"total_price\":0,\"total_discount\":0,\"total_weight\":0.0,\"item_count\":0,\"items\":[],\"requires_shipping\":false,\"currency\":\"USD\",\"items_subtotal_price\":0,\"cart_level_discount_applications\":[],\"discount_codes\":",
-  "sample": [
-   {
-    "title": "Celine Shoulder Bag — Black",
-    "handle": "celine-shoulder-bag-black-9581103243",
-    "vendor": "Celine",
-    "product_type": "Shoulder Bags",
-    "tags": [
-     "Brand::Celine",
-     "data-quality:auto-generated-title",
-     "data-quality:missing-description",
-     "data-quality:missing-origin",
-     "enriched::v1",
-     "enrichment:unenriched",
-     "icg-managed",
-     "Imported",
-     "Vendor::ACT"
-    ],
-    "options": [
-     {
-      "name": "Size",
-      "position": 1,
-      "values": [
-       "One Size"
-      ]
-     }
-    ],
-    "published_at": "2026-11-19T07:17:20-05:00",
-    "created_at": "2026-10-31T14:56:08-04:00",
-    "variant0": {
-     "id": 51007607341195,
-     "title": "One Size",
-     "option1": "One Size",
-     "option2": null,
-     "option3": null,
-     "sku": "FW26F863-L10373778-38NO-Black-O/S",
-     "requires_shipping": true,
-     "taxable": true,
-     "featured_image": null,
-     "available": true,
-     "price": "2570.71",
-     "grams": 0,
-     "compare_at_price": "3727.53",
-     "position": 1,
-     "product_id": 10389581103243,
-     "created_at": "2026-10-31T14:56:09-04:00",
-     "updated_at": "2026-12-09T11:20:45-05:00"
-    },
-    "img0": "https://cdn.shopify.com/s/files/1/0705/3525/0059/files/append_0_7399fda6-61ed-487b-85ed-098b8c77e8db.jpg?v=1795095385",
-    "body": "<p>Celine Shoulder Bag — Black. Strap: Shoulder Strap. Closure: Flap, Magnetic Snap.</p>"
-   },
-   {
-    "title": "Celine Triomphe Belt — Black",
-    "handle": "celine-belt-black-0886212747",
-    "vendor": "Celine",
-    "product_type": "Belts",
-    "tags": [
-     "Brand::Celine",
-     "data-quality:auto-generated-title",
-     "data-quality:missing-origin",
-     "data-quality:single-image",
-     "enriched::v1",
-     "enrichment:unenriched",
-     "icg-managed",
-     "Imported",
-     "Vendor::ACT"
-    ],
-    "options": [
-     {
-      "name": "Size",
-      "position": 1,
-      "values": [
-       "75",
-       "90",
-       "70",
-       "80",
-       "95",
-       "85"
-      ]
-     }
-    ],
-    "published_at": "2026-11-19T07:18:49-05:00",
-    "created_at": "2026-10-28T05:58:24-04:00",
-    "variant0": {
-     "id": 50938926497931,
-     "title": "75",
-     "option1": "75",
-     "option2": null,
-     "option3": null,
-     "sku": "FW26F192-45AX63A01-38NO-Black-75",
-     "requires_shipping": true,
-     "taxable": true,
-     "featured_image": null,
-     "available": false,
-     "price": "644.81",
-     "grams": 0,
-     "compare_at_price": "1031.70",
-     "position": 1,
-     "product_id": 10380886212747,
-     "created_at": "2026-10-28T05:58:24-04:00",
-     "updated_at": "2026-12-09T11:20:45-05:00"
-    },
-    "img0": "https://cdn.shopify.com/s/files/1/0705/3525/0059/files/append_0_4f5d4d35-4d8b-4c27-899c-6b85b2626f1b.jpg?v=1796814353",
-    "body": "<p>Celine's Triomphe belt features a slender Taurillon leather strap with a distinctive golden Triomphe buckle. The dense, tight-grained Taurillon leather provides a refined surface in a slim 18mm width. Twin stitching details and a polished metal buckle define the design. Pair it with slim-cut jean"
-   },
-   {
-    "title": "Celine Logo-Detailed Lambskin Boots — Black",
-    "handle": "celine-boots-black-8132044939",
-    "vendor": "Celine",
-    "product_type": "Boots",
-    "tags": [
-     "Brand::Celine",
-     "data-quality:auto-generated-title",
-     "enriched::v1",
-     "enrichment:unenriched",
-     "icg-managed",
-     "Imported",
-     "Vendor::MJT"
-    ],
-    "options": [
-     {
-      "name": "Size",
-      "position": 1,
-      "values": [
-       "36",
-       "38.5",
-       "39",
-       "40",
-       "37.5",
-       "37"
-      ]
-     }
-    ],
-    "published_at": "2026-10-28T14:58:56-04:00",
-    "created_at": "2026-08-14T05:07:00-04:00",
-    "variant0": {
-     "id": 48917676949643,
-     "title": "36",
-     "option1": "36",
-     "option2": null,
-     "option3": null,
-     "sku": "4846307493674317561987072",
-     "requires_shipping": true,
-     "taxable": true,
-     "featured_image": null,
-     "available": true,
-     "price": "1165.23",
-     "grams": 0,
-     "compare_at_price": "1747.85",
-     "position": 1,
-     "product_id": 8388132044939,
-     "created_at": "2026-08-14T05:07:00-04:00",
-     "updated_at": "2026-12-09T11:20:45-05:00"
-    },
-    "img0": "https://cdn.shopify.com/s/files/1/0705/3525/0059/files/1259405.jpg?v=1787088901",
-    "body": "<p>Crafted from supple black lambskin, these knee-high boots showcase a refined silhouette with an elegant logo detail emblematic of Céline's Parisian aesthetic. The sleek upper is finished with a smooth leather exterior and lined for comfort. Made in Italy with meticulous construction, they pair ef"
-   },
-   {
-    "title": "Celine Belt — Brown",
-    "handle": "celine-belt-brown-2307122315",
-    "vendor": "Celine",
-    "product_type": "Belts",
-    "tags": [
-     "Brand::Celine",
-     "data-quality:auto-generated-title",
-     "data-quality:single-image",
-     "enriched::v1",
-     "enrichment:unenriched",
-     "hewi-eligible",
-     "icg-managed",
-     "Imported",
-     "Vendor::ACT"
-    ],
-    "options": [
-     {
-      "name": "Size",
-      "position": 1,
-      "values": [
-       "80",
-       "90",
-       "95",
-       "70",
-       "75",
-       "85"
-      ]
-     }
-    ],
-    "published_at": "2026-11-19T07:19:04-05:00",
-    "created_at": "2026-06-15T15:37:39-04:00",
-    "variant0": {
-     "id": 47368127905931,
-     "title": "80",
-     "option1": "80",
-     "option2": null,
-     "option3": null,
-     "sku": "FW26F196-45AK92ACO-04LU-Tan-80",
-     "requires_shipping": true,
-     "taxable": true,
-     "featured_image": null,
-     "available": false,
-     "price": "718.38",
-     "grams": 0,
-     "compare_at_price": "1113.49",
-     "position": 1,
-     "product_id": 8312307122315,
-     "created_at": "2026-06-15T15:37:40-04:00",
-     "updated_at": "2026-12-09T11:20:45-05:00"
-    },
-    "img0": "https://cdn.shopify.com/s/files/1/0705/3525/0059/files/append_0_c946a1cf-961c-4606-ab2a-ec4e2de7bdd5.jpg?v=1791242600",
-    "body": "<p>Crafted in Celine's signature Triomphe monogram canvas with a cognac suede lining, this 25mm belt is finished with a polished gold-tone Triomphe metal buckle. The precisely scaled jacquard pattern is consistent across the width of the strap, and the belt features a traditional buckle closure with"
-   },
-   {
-    "title": "Celine Leather Horsebit Boots — Brown",
-    "handle": "celine-boots-brown-8144398475",
-    "vendor": "Celine",
-    "product_type": "Boots",
-    "tags": [
-     "Brand::Celine",
-     "data-quality:auto-generated-title",
-     "enriched::v1",
-     "enrichment:unenriched",
-     "icg-managed",
-     "Imported",
-     "Vendor::MJT"
-    ],
-    "options": [
-     {
-      "name": "Size",
-      "position": 1,
-      "values": [
-       "39",
-       "37",
-       "38",
-       "40",
-       "38.5"
-      ]
-     }
-    ],
-    "published_at": "2026-10-23T20:35:48-04:00",
-    "created_at": "2026-08-14T05:07:20-04:00",
-    "variant0": {
-     "id": 48917701755019,
-     "title": "39",
-     "option1": "39",
-     "option2": null,
-     "option3": null,
-     "sku": "4846437493674317792673792",
-     "requires_shipping": true,
-     "taxable": true,
-     "featured_image": null,
-     "available": true,
-     "price": "1264.93",
-     "grams": 0,
-     "compare_at_price": "2023.89",
-     "position": 1,
-     "product_id": 8388144398475,
-     "created_at": "2026-08-14T05:07:20-04:00",
-     "updated_at": "2026-12-09T11:20:45-05:00"
-    },
-    "img0": "https://cdn.shopify.com/s/files/1/0705/3525/0059/files/1254538.jpg?v=1787088609",
-    "body": "<p>Celine crafts these boots from premium calf leather, finished with a refined horsebit hardware accent that references equestrian tradition. The design features a leather sole and sleek silhouette, combining classic heritage with contemporary sophistication. Pair with both tailored and casual piec"
-   },
-   {
-    "title": "Celine Shoulder Bag — Brown",
-    "handle": "celine-shoulder-bag-brown-2291983499",
-    "vendor": "Celine",
-    "product_type": "Shoulder Bags",
-    "tags": [
-     "Brand::Celine",
-     "data-quality:auto-generated-title",
-     "data-quality:missing-description",
-     "data-quality:single-image",
-     "enriched::v1",
-     "enrichment:unenriched",
-     "hewi-eligible",
-     "icg-managed",
-     "Imported",
-     "Vendor::ACT"
-    ],
-    "options": [
-     {
-      "name": "Size",
-      "position": 1,
-      "values": [
-       "One Size"
-      ]
-     }
-    ],
-    "published_at": "2026-11-24T04:59:14-05:00",
-    "created_at": "2026-06-15T15:37:08-04:00",
-    "variant0": {
-     "id": 47368080588939,
-     "title": "One Size",
-     "option1": "One Size",
-     "option2": null,
-     "option3": null,
-     "sku": "FW25F1059-114713FLH-04LU-O/S-Tan",
-     "requires_shipping": true,
-     "taxable": true,
-     "featured_image": null,
-     "available": true,
-     "price": "3056.83",
-     "grams": 0,
-     "compare_at_price": null,
-     "position": 1,
-     "product_id": 8312291983499,
-     "created_at": "2026-06-15T15:37:08-04:00",
-     "updated_at": "2026-12-09T11:20:45-05:00"
-    },
-    "img0": "https://cdn.shopify.com/s/files/1/0705/3525/0059/files/114713FLH-04LU_1_FW23_W.jpg?v=1783373057",
-    "body": "<p>Celine's medium shoulder bag features supple cognac-toned leather with a relaxed curved silhouette and embossed monogram at the front. The slouched hobo shape is anchored by an integrated single shoulder strap with topstitching detail along the seams. Refined minimalist proportions make it ideal "
-   }
-  ],
-  "types": [
-   "Belts",
-   "Blazers",
-   "Boots",
-   "Bracelets",
-   "Clutches",
-   "Crossbody Bags",
-   "Down Jackets",
-   "Dresses",
-   "Earrings",
-   "Flats",
-   "Hair Bands",
-   "Heels",
-   "Hobo Bags",
-   "Jackets",
-   "Jeans",
-   "Joggers",
-   "Necklaces",
-   "Pants",
-   "Regular & Straight-Leg Jeans",
-   "Sandals",
-   "Shirts",
-   "Shoulder Bags",
-   "Skirts",
-   "Sneakers",
-   "Sunglasses",
-   "Sweaters",
-   "T-shirts and Polos",
-   "Top Handle Bags",
-   "Tote Bags",
-   "Trousers",
-   "Wallets",
-   "Wide-Leg Jeans",
-   "Wide-Leg Trousers"
-  ],
-  "tags_sample": [
-   "Brand::Celine",
-   "Imported",
-   "Vendor::ACT",
-   "Vendor::BGW",
-   "Vendor::MJT",
-   "bfcm26",
-   "bfcm26-50",
-   "bfcm26-60",
-   "bgw::location::Italy - Napoli",
-   "bgw::location::Italy - Pescara",
-   "data-quality:auto-generated-title",
-   "data-quality:missing-description",
-   "data-quality:missing-hs-code",
-   "data-quality:missing-origin",
-   "data-quality:single-image",
-   "enriched::v1",
-   "enrichment:unenriched",
-   "hewi-eligible",
-   "icg-loop-final-sale",
-   "icg-managed"
-  ]
+ "gender_tags": {
+  "polo-ralph-lauren": {
+   "?": 244,
+   "men": 6
+  },
+  "celine": {
+   "?": 171
+  },
+  "dior": {
+   "?": 45
+  },
+  "jil-sander": {
+   "?": 250
+  },
+  "brunello-cucinelli": {
+   "?": 250
+  },
+  "vivienne-westwood": {
+   "?": 229,
+   "women": 21
+  },
+  "loro-piana": {
+   "?": 13
+  }
  },
- "polo-ralph-lauren": {
-  "n": 250,
-  "cart": "{\"token\":\"25e3ba8dba80c210de55740795159f58\",\"note\":null,\"attributes\":{},\"original_total_price\":0,\"total_price\":0,\"total_discount\":0,\"total_weight\":0.0,\"item_count\":0,\"items\":[],\"requires_shipping\":false,\"currency\":\"USD\",\"items_subtotal_price\":0,\"cart_level_discount_applications\":[],\"discount_codes\":",
-  "sample": [
-   {
-    "title": "Polo Ralph Lauren Cable-Knit Wool-Cashmere Polo Sweater — Navy",
-    "handle": "polo-ralph-lauren-sweater-navy-2647121035",
-    "vendor": "Polo Ralph Lauren",
-    "product_type": "Sweaters",
-    "tags": [
-     "Brand::Polo Ralph Lauren",
-     "data-quality:auto-generated-title",
-     "data-quality:missing-origin",
-     "enriched::v1",
-     "enrichment:unenriched",
-     "icg-managed",
-     "Imported",
-     "Vendor::MJT"
-    ],
-    "options": [
-     {
-      "name": "Size",
-      "position": 1,
-      "values": [
-       "XL",
-       "M",
-       "XXL",
-       "L",
-       "S"
-      ]
-     }
-    ],
-    "published_at": "2026-11-16T09:59:38-05:00",
-    "created_at": "2026-11-10T22:52:18-05:00",
-    "variant0": {
-     "id": 51165374382219,
-     "title": "XL",
-     "option1": "XL",
-     "option2": null,
-     "option3": null,
-     "sku": "4303637519757841570201600",
-     "requires_shipping": true,
-     "taxable": true,
-     "featured_image": null,
-     "available": true,
-     "price": "399.99",
-     "grams": 0,
-     "compare_at_price": "639.98",
-     "position": 1,
-     "product_id": 10412647121035,
-     "created_at": "2026-11-10T22:52:19-05:00",
-     "updated_at": "2026-12-09T11:20:45-05:00"
-    },
-    "img0": "https://cdn.shopify.com/s/files/1/0705/3525/0059/files/A26---Polo_20Ralph_20Lauren---710974165502.jpg?v=1794369141",
-    "body": "<p>Polo Ralph Lauren's cable-knit sweater pairs polo tailoring with refined texture in a wool-cashmere blend. The ribbed polo collar and buttoned front closure define its structure, while prominent cable knit detailing across the chest and sleeves adds dimension. The signature Red Pony embroidery si"
-   },
-   {
-    "title": "Polo Ralph Lauren Shoulder Bag — Brown",
-    "handle": "polo-ralph-lauren-shoulder-bag-brown-9459502219",
-    "vendor": "Polo Ralph Lauren",
-    "product_type": "Shoulder Bags",
-    "tags": [
-     "Brand::Polo Ralph Lauren",
-     "data-quality:auto-generated-title",
-     "enriched::v1",
-     "enrichment:unenriched",
-     "hewi-eligible",
-     "icg-managed",
-     "Imported",
-     "Vendor::MJT"
-    ],
-    "options": [
-     {
-      "name": "Size",
-      "position": 1,
-      "values": [
-       "One Size"
-      ]
-     }
-    ],
-    "published_at": "2026-10-23T12:34:50-04:00",
-    "created_at": "2026-08-06T06:10:26-04:00",
-    "variant0": {
-     "id": 48871317143691,
-     "title": "One Size",
-     "option1": "One Size",
-     "option2": null,
-     "option3": null,
-     "sku": "3940967458513636634394624",
-     "requires_shipping": true,
-     "taxable": true,
-     "featured_image": null,
-     "available": true,
-     "price": "1169.51",
-     "grams": 0,
-     "compare_at_price": "1953.08",
-     "position": 1,
-     "product_id": 8379459502219,
-     "created_at": "2026-08-06T06:10:27-04:00",
-     "updated_at": "2026-12-09T11:20:45-05:00"
-    },
-    "img0": "https://cdn.shopify.com/s/files/1/0705/3525/0059/files/AW26---POLO_20RALPH_20LAUREN---428867518002_1_M1.jpg?v=1786011030",
-    "body": "<p>This refined shoulder bag from Polo Ralph Lauren is crafted in smooth brown cow leather with a distinctive curved, hobo-inspired silhouette. The bag is defined by a front zip closure, an adjustable and removable leather strap, and internal plus back zip pockets for secure storage. At 30 × 20 × 10"
-   },
-   {
-    "title": "Polo Ralph Lauren Cable-Knit Wool and Cashmere Sweater — Gray",
-    "handle": "polo-ralph-lauren-sweater-gray-6013914251",
-    "vendor": "Polo Ralph Lauren",
-    "product_type": "Sweaters",
-    "tags": [
-     "Brand::Polo Ralph Lauren",
-     "data-quality:auto-generated-title",
-     "enriched::v1",
-     "enrichment:unenriched",
-     "icg-managed",
-     "Imported",
-     "Vendor::MJT"
-    ],
-    "options": [
-     {
-      "name": "Size",
-      "position": 1,
-      "values": [
-       "M",
-       "S",
-       "L",
-       "XL"
-      ]
-     }
-    ],
-    "published_at": "2026-11-10T16:17:53-05:00",
-    "created_at": "2026-08-05T07:15:19-04:00",
-    "variant0": {
-     "id": 48863132713099,
-     "title": "M",
-     "option1": "M",
-     "option2": null,
-     "option3": null,
-     "sku": "1402247488963244514607104",
-     "requires_shipping": true,
-     "taxable": true,
-     "featured_image": null,
-     "available": true,
-     "price": "414.18",
-     "grams": 0,
-     "compare_at_price": "733.10",
-     "position": 1,
-     "product_id": 8376013914251,
-     "created_at": "2026-08-05T07:15:20-04:00",
-     "updated_at": "2026-12-09T11:20:45-05:00"
-    },
-    "img0": "https://cdn.shopify.com/s/files/1/0705/3525/0059/files/LDO---polo_20ralph_20lauren---710876762013.jpg?v=1785928523",
-    "body": "<p>This cable-knit sweater from Polo Ralph Lauren blends 90% wool with 10% cashmere for refined warmth and durability. The intricate textured knit defines the chest, while long sleeves finish with ribbed cuffs and a straight ribbed hem anchors the silhouette at the waist. A signature embroidered pon"
-   },
-   {
-    "title": "Polo Ralph Lauren Madras-Pattern Cotton Shirt — Gray",
-    "handle": "polo-ralph-lauren-shirt-gray-9282423947",
-    "vendor": "Polo Ralph Lauren",
-    "product_type": "Shirts",
-    "tags": [
-     "Brand::Polo Ralph Lauren",
-     "data-quality:auto-generated-title",
-     "enriched::v1",
-     "enrichment:unenriched",
-     "icg-managed",
-     "Imported",
-     "Vendor::MJT"
-    ],
-    "options": [
-     {
-      "name": "Size",
-      "position": 1,
-      "values": [
-       "XXL",
-       "XL",
-       "M",
-       "L"
-      ]
-     }
-    ],
-    "published_at": "2026-11-10T19:24:25-05:00",
-    "created_at": "2026-08-06T06:07:40-04:00",
-    "variant0": {
-     "id": 48870947029131,
-     "title": "XXL",
-     "option1": "XXL",
-     "option2": null,
-     "option3": null,
-     "sku": "1402277464976328236728320",
-     "requires_shipping": true,
-     "taxable": true,
-     "featured_image": null,
-     "available": true,
-     "price": "279.64",
-     "grams": 0,
-     "compare_at_price": "447.42",
-     "position": 1,
-     "product_id": 8379282423947,
-     "created_at": "2026-08-06T06:07:41-04:00",
-     "updated_at": "2026-12-09T11:20:45-05:00"
-    },
-    "img0": "https://cdn.shopify.com/s/files/1/0705/3525/0059/files/53-polo-ralph-lauren-710953707003.jpg?v=1786010864",
-    "body": "<p>Crafted from 100% cotton, this Polo Ralph Lauren shirt showcases a Madras plaid pattern in a tailored custom fit. It features a button-down collar, long cuffed sleeves, and the brand's iconic embroidered logo on the chest. The curved hemline and refined construction make it an easy layering piece"
-   },
-   {
-    "title": "Polo Ralph Lauren Denim Shirt — Blue",
-    "handle": "polo-ralph-lauren-shirt-blue-6622496907",
-    "vendor": "Polo Ralph Lauren",
-    "product_type": "Shirts",
-    "tags": [
-     "Brand::Polo Ralph Lauren",
-     "data-quality:auto-generated-title",
-     "data-quality:short-description",
-     "enriched::v1",
-     "enrichment:unenriched",
-     "icg-managed",
-     "Imported",
-     "Vendor::CHN"
-    ],
-    "options": [
-     {
-      "name": "Size",
-      "position": 1,
-      "values": [
-       "S",
-       "M",
-       "L",
-       "XL"
-      ]
-     }
-    ],
-    "published_at": "2026-06-12T12:14:50-04:00",
-    "created_at": "2026-06-12T11:22:03-04:00",
-    "variant0": {
-     "id": 47250184568971,
-     "title": "S",
-     "option1": "S",
-     "option2": null,
-     "option3": null,
-     "sku": "323713843 001S",
-     "requires_shipping": true,
-     "taxable": true,
-     "featured_image": null,
-     "available": true,
-     "price": "129.09",
-     "grams": 0,
-     "compare_at_price": "200.09",
-     "position": 1,
-     "product_id": 8306622496907,
-     "created_at": "2026-06-12T11:22:04-04:00",
-     "updated_at": "2026-12-09T11:20:45-05:00"
-    },
-    "img0": "https://cdn.shopify.com/s/files/1/0705/3525/0059/files/img_0_870bf389-19b7-4c9e-b4d8-2b4bb8308578.jpg?v=1781278048",
-    "body": "<p>Crafted from mid-wash denim, this classic button-front shirt from Polo Ralph Lauren features a crisp collared neckline and mother-of-pearl buttons running down the placket. The relaxed silhouette includes button-cuff sleeves and an embroidered pony logo on the chest. Perfect for everyday layering"
-   },
-   {
-    "title": "Polo Ralph Lauren Cotton T-Shirt — Beige",
-    "handle": "polo-ralph-lauren-t-shirt-beige-6587402379",
-    "vendor": "Polo Ralph Lauren",
-    "product_type": "T-shirts and Polos",
-    "tags": [
-     "Brand::Polo Ralph Lauren",
-     "data-quality:auto-generated-title",
-     "data-quality:short-description",
-     "enriched::v1",
-     "enrichment:unenriched",
-     "icg-managed",
-     "Imported",
-     "Vendor::CHN"
-    ],
-    "options": [
-     {
-      "name": "Size",
-      "position": 1,
-      "values": [
-       "L",
-       "M",
-       "XXL",
-       "S",
-       "XL"
-      ]
-     }
-    ],
-    "published_at": "2026-06-12T12:25:47-04:00",
-    "created_at": "2026-06-12T11:19:08-04:00",
-    "variant0": {
-     "id": 47249995432075,
-     "title": "L",
-     "option1": "L",
-     "option2": null,
-     "option3": null,
-     "sku": "710671438 527L",
-     "requires_shipping": true,
-     "taxable": true,
-     "featured_image": null,
-     "available": false,
-     "price": "108.31",
-     "grams": 0,
-     "compare_at_price": "164.63",
-     "position": 1,
-     "product_id": 8306587402379,
-     "created_at": "2026-06-12T11:19:08-04:00",
-     "updated_at": "2026-12-09T11:20:45-05:00"
-    },
-    "img0": "https://cdn.shopify.com/s/files/1/0705/3525/0059/files/img_0_28ffbf70-7729-4cfe-9ad0-5f99e0ebaf84.jpg?v=1781278017",
-    "body": "<p>A lightweight cotton T-shirt from Polo Ralph Lauren in soft beige, featuring the signature embroidered Pony logo at the chest. The garment is crafted from 100% cotton for breathability and comfort. The crew neckline and classic short sleeves provide an understated, versatile silhouette. Style wit"
-   }
-  ],
-  "types": [
-   "Baseball Caps",
-   "Beanies",
-   "Bermudas",
-   "Bodysuits",
-   "Chino Shorts",
-   "Down Jackets",
-   "Dresses",
-   "Hoodies",
-   "Hoods & Sweatshirts",
-   "Jackets",
-   "Jeans",
-   "Joggers",
-   "Pant Suits",
-   "Pants",
-   "Scarves",
-   "Shirts",
-   "Shoulder Bags",
-   "Sweaters",
-   "Sweatshirts",
-   "T-shirts and Polos",
-   "Tracksuit Sets",
-   "Trousers",
-   "Vests",
-   "Winter Hats"
-  ],
-  "tags_sample": [
-   "Brand::Polo Ralph Lauren",
-   "Fall - Winter 2026/2027",
-   "Imported",
-   "LDin",
-   "Men",
-   "Men > Accessories",
-   "Men > Accessories > Scarves Hats & Gloves",
-   "Men > Clothing",
-   "Men > Clothing > Shirts",
-   "Men > Clothing > Topwear",
-   "Vendor::CHN",
-   "Vendor::LDN",
-   "Vendor::MJT",
-   "Yes Eu",
-   "bfcm26",
-   "bfcm26-50",
-   "data-quality:auto-generated-title",
-   "data-quality:missing-description",
-   "data-quality:missing-hs-code",
-   "data-quality:missing-origin",
-   "data-quality:short-description",
-   "data-quality:single-image",
-   "enriched::v1",
-   "enrichment:unenriched",
-   "hewi-eligible",
-   "icg-direct-order-bypass",
-   "icg-managed",
-   "ld-enriched::v1"
-  ]
+ "body_gender": {
+  "polo-ralph-lauren": {
+   "body-?": 62,
+   "body-women": 23,
+   "body-men": 165
+  },
+  "celine": {
+   "body-?": 63,
+   "body-women": 68,
+   "body-men": 40
+  },
+  "dior": {
+   "body-women": 13,
+   "body-?": 19,
+   "body-men": 13
+  },
+  "jil-sander": {
+   "body-men": 91,
+   "body-?": 54,
+   "body-women": 105
+  },
+  "brunello-cucinelli": {
+   "body-women": 53,
+   "body-men": 96,
+   "body-?": 101
+  },
+  "vivienne-westwood": {
+   "body-women": 64,
+   "body-men": 85,
+   "body-?": 101
+  },
+  "loro-piana": {
+   "body-men": 7,
+   "body-women": 4,
+   "body-?": 2
+  }
  }
 }
