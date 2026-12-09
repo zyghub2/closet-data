@@ -10,7 +10,7 @@ def get(u, **kw):
     except Exception as e:
         return None
 # italist
-for slug in ["tory-burch-women", "fred-perry-women", "tory-burch", "fred-perry"]:
+for slug in ["tory-burch-women", "fred-perry-women", "burberry-women", "sandro-women", "sandro-paris-women", "miu-miu-women", "loewe-women", "tory-burch", "fred-perry", "sandro", "sandro-paris"]:
     r = get(f"https://www.italist.com/collections/{slug}/products.json?limit=250", headers={**H, "Accept": "application/json"}) if False else get(f"https://www.italist.com/collections/{slug}/products.json?limit=250")
     try:
         ps = r.json().get("products", [])
