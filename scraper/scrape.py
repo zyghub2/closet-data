@@ -3,6 +3,7 @@
 每天由 GitHub Actions 运行一次。只读取公开商品信息（名称、价格、颜色、图片链接、商品页链接），
 不下载、不转存图片本身。
 """
+import hashlib
 import html
 import json
 import os
@@ -40,6 +41,18 @@ ITALIST_BRANDS = {
     "Brunello Cucinelli": (["brunello-cucinelli-women"], "D", "静奢"),
     "Jil Sander": (["jil-sander-women"], "D", "极简"),
     "Loro Piana": (["loro-piana-women"], "D", "静奢"),
+    "Burberry": (["burberry-women"], "A", "英伦经典"),
+    "Miu Miu": (["miu-miu-women"], "C", "复古学院"),
+    "Loewe": (["loewe-women"], "C", "设计感"),
+    "Fred Perry": (["fred-perry"], "A", "运动休闲"),   # 没有女装分区，下面按描述筛
+    "Tory Burch": (["tory-burch-women"], "A", "美式轻奢"),  # 官网抓不到时的备用
+}
+# 没有女装分区的品牌：只收描述里明确写了女装的
+ITALIST_STRICT = {"Fred Perry"}
+
+# 官网新品页（页面里有 JSON-LD 商品数据）
+JSONLD_SITES = {
+    "Tory Burch": ("https://www.toryburch.jp", ["/ja-jp/clothing/new-arrivals/", "/ja-jp/handbags/new-arrivals/", "/ja-jp/jewelry/new-arrivals/"], "A", "美式轻奢"),
 }
 ITALIST_KEEP = 60
 
@@ -53,12 +66,12 @@ KEEP_PER_BRAND = 80    # 每家保留最新的 80 件
 CATEGORY_RULES = [
     ("DRESS", r"\bdress|gown|jumpsuit|ワンピース|ドレス"),
     ("SKIRT", r"\bskirt|スカート"),
-    ("COAT", r"\bcoat|jacket|blazer|trench|parka|gilet|vest|cape|outerwear|bomber|anorak|コート|ジャケット"),
-    ("PANTS", r"\bpant|trouser|\bjeans?\b|\bshorts\b|legging|culotte|パンツ|ショーツ"),
-    ("SHIRT", r"\bshirt|blouse|シャツ|ブラウス"),
-    ("TOP", r"\bknit|sweater|cardigan|pullover|jumper|top\b|tops\b|tee\b|t-shirt|tank|polo|bodysuit|camisole|turtleneck|hoodie|sweatshirt|ニット|カーディガン|トップス|カットソー"),
-    ("BAG", r"\bbag|\btote|clutch|pouch|purse|crossbody|backpack|wallet|バッグ|トート|ポーチ|財布"),
-    ("ACCESSORY", r"earring|necklace|bracelet|ring\b|jewel|belt|scarf|stole|hat\b|cap\b|beanie|glove|sunglass|hair|brooch|charm|keyring|key ring|socks?\b|tights|アクセサリー|ピアス|イヤリング|ネックレス|ベルト|ストール|マフラー|帽子"),
+    ("COAT", r"\bcoat|jacket|blazer|trench|parka|gilet|vest|cape|outerwear|bomber|anorak|コート|ジャケット|ブルゾン|ベスト|ブレザー|ダウン"),
+    ("PANTS", r"\bpant|trouser|\bjeans?\b|\bshorts\b|legging|culotte|パンツ|ショーツ|ジーンズ|デニム|トラウザー"),
+    ("SHIRT", r"\bshirt|blouse|(?<!T)シャツ|ブラウス"),
+    ("TOP", r"\bknit|sweater|cardigan|pullover|jumper|top\b|tops\b|tee\b|t-shirt|tank|polo|bodysuit|camisole|turtleneck|hoodie|sweatshirt|ニット|カーディガン|トップス|カットソー|セーター|プルオーバー|Tシャツ|タンク|ポロ"),
+    ("BAG", r"\bbag|\btote|clutch|pouch|purse|crossbody|backpack|wallet|バッグ|トート|ポーチ|財布|ウォレット|クラッチ"),
+    ("ACCESSORY", r"earring|necklace|bracelet|ring\b|jewel|belt|scarf|stole|hat\b|cap\b|beanie|glove|sunglass|hair|brooch|charm|keyring|key ring|socks?\b|tights|アクセサリー|ピアス|イヤリング|ネックレス|ベルト|ストール|マフラー|帽子|ブレスレット|リング|ジュエリー|チャーム|スカーフ"),
 ]
 SKIP = re.compile(r"shoe|boot|sandal|sneaker|loafer|mule|pump|heel|slipper|flat\b|fragrance|perfume|candle|gift card|giftcard|e-gift|home|cushion|throw|blanket|swim|bikini|lingerie|bra\b|brief|パンプス|ブーツ|サンダル|スニーカー|靴", re.I)
 MENS = re.compile(r"\b(men|mens|men's|man|menswear|homme|uomo|male)\b", re.I)
@@ -107,7 +120,7 @@ COLORS = [  # (正则, 中文, hex)
     (r"black|noir|nero|ブラック", "黑色", "#232120"),
     (r"charcoal|anthracite|graphite", "炭灰色", "#4A4846"),
     (r"grey|gray|grigio|silver|グレー", "灰色", "#A6A3A0"),
-    (r"navy|midnight|marine|ネイビー", "藏青色", "#283246"),
+    (r"navy|midnight|marine|ネイビー|紺", "藏青色", "#283246"),
     (r"camel|キャメル", "驼色", "#C19A6B"),
     (r"beige|sand|oat|oatmeal|stone|taupe|greige|ベージュ", "米色", "#D6C7AE"),
     (r"khaki|olive|army|moss|カーキ", "卡其绿", "#7C7A52"),
@@ -118,7 +131,7 @@ COLORS = [  # (正则, 中文, hex)
     (r"pink|rose|blush|fuchsia|magenta|ピンク", "粉色", "#E2B4BA"),
     (r"orange|rust|terracotta|オレンジ", "橙色", "#D0703A"),
     (r"yellow|lemon|butter|mustard|イエロー", "黄色", "#E2C35A"),
-    (r"green|emerald|sage|mint|グリーン", "绿色", "#5E8A62"),
+    (r"green|emerald|sage|mint|absinthe|pine|forest|グリーン", "绿色", "#5E8A62"),
     (r"light blue|sky|powder|baby blue|サックス", "浅蓝色", "#A9C1DA"),
     (r"denim|indigo", "牛仔蓝", "#4F6A8E"),
     (r"blue|cobalt|azure|ブルー", "蓝色", "#3E5E9A"),
@@ -336,6 +349,8 @@ def scrape_shopify(brand, base, group, style, collections=None, source="official
         if womens_only:
             if looks_mens(p):
                 continue
+            if brand in ITALIST_STRICT and not WOMENS_BODY.search(clean_html(p.get("body_html")) + " " + (p.get("title") or "")):
+                continue
         elif not is_womens(p, brand):
             continue
         cat = categorize(p)
@@ -389,6 +404,86 @@ def scrape_shopify(brand, base, group, style, collections=None, source="official
     return out[:keep]
 
 
+def _walk(o):
+    if isinstance(o, dict):
+        yield o
+        for v in o.values():
+            yield from _walk(v)
+    elif isinstance(o, list):
+        for v in o:
+            yield from _walk(v)
+
+
+def scrape_jsonld(brand, base, paths, group, style):
+    """官网新品页里的 JSON-LD Product：名称、图片、价格、颜色、链接"""
+    s = requests.Session()
+    s.headers.update({**H, "Accept": "text/html"})
+    seen, items = set(), []
+    for path in paths:
+        r = s.get(base + path, timeout=30)
+        r.raise_for_status()
+        for block in re.findall(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>', r.text, re.S):
+            try:
+                data = json.loads(html.unescape(block.strip()))
+            except Exception:  # noqa: BLE001
+                continue
+            for o in _walk(data):
+                if o.get("@type") != "Product" or not o.get("name"):
+                    continue
+                offers = o.get("offers") or {}
+                if isinstance(offers, list):
+                    offers = offers[0] if offers else {}
+                url = o.get("url") or offers.get("url") or ""
+                if url.startswith("/"):
+                    url = base + url
+                key = url or o["name"]
+                if key in seen:
+                    continue
+                seen.add(key)
+                img = o.get("image")
+                if isinstance(img, list):
+                    img = img[0] if img else None
+                if isinstance(img, dict):
+                    img = img.get("url")
+                items.append({"o": o, "offers": offers, "url": url, "img": img})
+        time.sleep(1.5)
+    out, now = [], int(time.time() * 1000)
+    for i, it in enumerate(items):
+        o, name = it["o"], it["o"]["name"]
+        cat = None
+        for cat_, rx in CATEGORY_RULES:
+            if re.search(rx, name, re.I):
+                cat = cat_
+                break
+        if not cat or SKIP.search(name) or not it["img"]:
+            continue
+        cname = o.get("color") or title_color(name)
+        zh, hx = color_info(cname)
+        try:
+            price = round(float(it["offers"].get("price") or 0))
+        except (TypeError, ValueError):
+            price = 0
+        img = it["img"] if it["img"].startswith("http") else "https:" + it["img"]
+        text = name + " " + clean_html(o.get("description"))[:600]
+        out.append({
+            "id": int(hashlib.md5((brand + it["url"] + name).encode()).hexdigest()[:13], 16),
+            "brand": brand, "group": group, "category": cat, "name": name,
+            "kind": first_match(KIND_ZH, name, "") or CAT_ZH[cat],
+            "style": style,
+            "material": first_match(MATERIAL_ZH, text, ""),
+            "fit": " · ".join(all_matches(FIT_ZH, text, 2)),
+            "details": " · ".join(all_matches(DETAIL_ZH, text, 4)),
+            "colors": [{"name": zh if cname else "默认", "nameEn": cname or "", "hex": hx, "image": img}],
+            "price": price or None,
+            "currency": it["offers"].get("priceCurrency") or "JPY",
+            "url": it["url"] or base,
+            "source": "official",
+            "releaseDate": None,
+            "publishedAt": now - i * 60_000,  # 保持官网新品页的顺序
+        })
+    return merge_colorways(out)[:KEEP_PER_BRAND]
+
+
 def strip_brand(title, vendor):
     """italist 的商品名带品牌前缀：「Max Mara Gradi Coat — Beige」→「Gradi Coat — Beige」"""
     for v in sorted({vendor, "Polo Ralph Lauren", "Ralph Lauren Collection", "Ralph Lauren", "S Max Mara", "Sportmax", "'S Max Mara", "Weekend Max Mara", "Max Mara"}, key=len, reverse=True):
@@ -409,7 +504,19 @@ def main():
             status[brand] = {"ok": False, "count": 0, "error": f"{type(e).__name__}: {e}"[:200]}
             print(f"{brand}: FAILED {e}", file=sys.stderr)
         time.sleep(2)
+    for brand, (base, paths, group, style) in JSONLD_SITES.items():
+        try:
+            items = scrape_jsonld(brand, base, paths, group, style)
+            if items:
+                products.extend(items)
+                status[brand] = {"ok": True, "count": len(items)}
+                print(f"{brand} (官网): {len(items)}")
+        except Exception as e:  # noqa: BLE001
+            print(f"{brand} 官网失败: {e}", file=sys.stderr)
+        time.sleep(2)
     for brand, (cols, group, style) in ITALIST_BRANDS.items():
+        if brand in status:   # 官网已经抓到了，不用 italist
+            continue
         try:
             items = scrape_shopify(brand, ITALIST, group, style, collections=cols, source="italist",
                                    keep=ITALIST_KEEP, womens_only=True)
