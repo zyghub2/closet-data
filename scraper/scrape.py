@@ -61,8 +61,8 @@ CATEGORY_RULES = [
     ("ACCESSORY", r"earring|necklace|bracelet|ring\b|jewel|belt|scarf|stole|hat\b|cap\b|beanie|glove|sunglass|hair|brooch|charm|keyring|key ring|socks?\b|tights|アクセサリー|ピアス|イヤリング|ネックレス|ベルト|ストール|マフラー|帽子"),
 ]
 SKIP = re.compile(r"shoe|boot|sandal|sneaker|loafer|mule|pump|heel|slipper|flat\b|fragrance|perfume|candle|gift card|giftcard|e-gift|home|cushion|throw|blanket|swim|bikini|lingerie|bra\b|brief|パンプス|ブーツ|サンダル|スニーカー|靴", re.I)
-MENS = re.compile(r"\b(men|mens|men's|homme|uomo)\b", re.I)
-WOMENS = re.compile(r"\b(women|womens|women's|woman|femme|donna|ladies)\b", re.I)
+MENS = re.compile(r"\b(men|mens|men's|man|menswear|homme|uomo|male)\b", re.I)
+WOMENS = re.compile(r"\b(women|womens|women's|woman|womenswear|femme|donna|ladies|female|gender:women|gender women)\b", re.I)
 
 KIND_ZH = [
     (r"trench", "风衣"), (r"blazer", "西装外套"), (r"parka|anorak", "派克大衣"), (r"bomber", "飞行员夹克"),
@@ -228,11 +228,34 @@ def categorize(p):
     return None
 
 
-def is_womens(p):
-    text = " ".join([p.get("product_type") or "", " ".join(p.get("tags") or []), p.get("title") or ""])
-    if WOMENS.search(text):
+# 同时卖男装的品牌：必须有明确的女装标记才收
+MIXED_GENDER = {"The Row", "Karl Lagerfeld"}
+
+
+def is_womens(p, brand="", strict=False):
+    text = " ".join([p.get("product_type") or "", " ".join(p.get("tags") or []), p.get("title") or "", p.get("handle") or ""])
+    text = text.replace("-", " ").replace("_", " ")
+    women, men = bool(WOMENS.search(text)), bool(MENS.search(text))
+    if strict or brand in MIXED_GENDER:
+        return women
+    if women:
         return True
-    return not MENS.search(text)
+    return not men
+
+
+MENS_BODY = re.compile(r"\b(men's|mens|for men|masculine|gentleman)\b", re.I)
+WOMENS_BODY = re.compile(r"\b(women's|womens|for women|feminine|her)\b", re.I)
+
+
+def looks_mens(p):
+    """italist 女装分区里偶尔混进男装：看标签和描述再排除一次"""
+    tags = p.get("tags") or []
+    if any(t == "Men" or t.startswith("Men >") for t in tags):
+        return True
+    if any(t == "Women" or t.startswith("Women >") for t in tags):
+        return False
+    body = clean_html(p.get("body_html"))
+    return bool(MENS_BODY.search(body)) and not WOMENS_BODY.search(body)
 
 
 def color_options(p):
@@ -310,7 +333,10 @@ def scrape_shopify(brand, base, group, style, collections=None, source="official
     for p in raw:
         if vf and not vf.search(p.get("vendor") or ""):
             continue
-        if not womens_only and not is_womens(p):
+        if womens_only:
+            if looks_mens(p):
+                continue
+        elif not is_womens(p, brand):
             continue
         cat = categorize(p)
         if not cat:
