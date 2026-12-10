@@ -22,18 +22,17 @@ H = {"User-Agent": UA, "Accept": "application/json", "Accept-Language": "ja-JP,j
 SHOPIFY = {
     "The Row": ("https://www.therow.com", "D", "极简高级"),
     "Toteme": ("https://toteme.com", "D", "北欧极简"),
-    "Khaite": ("https://khaite.com", "D", "极简高级"),
     "Akris": ("https://akris.com", "D", "极简优雅"),
     "Emilia Wickstead": ("https://emiliawickstead.com", "B", "英式优雅"),
     "Karl Lagerfeld": ("https://www.karllagerfeld.com", "C", "时髦利落"),
     "Jill Stuart": ("https://mix.tokyo", "B", "甜美少女"),
+    "Issey Miyake": ("https://www.isseymiyake.com", "C", "褶皱设计感"),
 }
 # 官网拦截的品牌，改从 italist（意大利多品牌买手电商）的女装分区抓。价格和链接是 italist 的。
 ITALIST = "https://www.italist.com"
 ITALIST_BRANDS = {
     # 品牌: (italist 女装分区, 风格分组, 风格关键词)
     "Ralph Lauren": (["ralph-lauren-collection-women", "ralph-lauren-women", "polo-ralph-lauren-women"], "A", "美式学院"),
-    "Coach": (["coach-women"], "A", "美式复古"),
     "Dior": (["dior-women"], "B", "法式优雅"),
     "Vivienne Westwood": (["vivienne-westwood-women"], "C", "复古朋克"),
     "Celine": (["celine-women"], "C", "法式复古"),
@@ -46,6 +45,7 @@ ITALIST_BRANDS = {
     "Loewe": (["loewe-women"], "C", "设计感"),
     "Fred Perry": (["fred-perry"], "A", "运动休闲"),   # 没有女装分区，下面按描述筛
     "Tory Burch": (["tory-burch-women"], "A", "美式轻奢"),  # 官网抓不到时的备用
+    "Issey Miyake": (["issey-miyake-women", "pleats-please-issey-miyake-women", "pleats-please-women", "issey-miyake"], "C", "褶皱设计感"),  # 官网抓不到时的备用
 }
 # 没有女装分区的品牌：只收描述里明确写了女装的
 ITALIST_STRICT = {"Fred Perry"}
@@ -242,7 +242,9 @@ def categorize(p):
 
 
 # 同时卖男装的品牌：必须有明确的女装标记才收
-MIXED_GENDER = {"The Row", "Karl Lagerfeld"}
+MIXED_GENDER = {"The Row", "Karl Lagerfeld", "Issey Miyake"}
+# 某些品牌不要的分类
+SKIP_CATEGORY = {"Jill Stuart": {"BAG"}}
 
 
 def is_womens(p, brand="", strict=False):
@@ -355,7 +357,7 @@ def scrape_shopify(brand, base, group, style, collections=None, source="official
         elif not is_womens(p, brand):
             continue
         cat = categorize(p)
-        if not cat:
+        if not cat or cat in SKIP_CATEGORY.get(brand, ()):
             continue
         variants = p.get("variants") or []
         if not variants or not any(v.get("available", True) for v in variants):
@@ -371,7 +373,8 @@ def scrape_shopify(brand, base, group, style, collections=None, source="official
             name_en = c["nameEn"] or title_color(p.get("title") or "")
             zh, hx = color_info(name_en)
             colors.append({"name": zh if name_en else "默认", "nameEn": name_en, "hex": hx, "image": sized(c["image"])})
-        if not colors or not colors[0]["image"]:
+        colors = [c for c in colors if c["image"]]   # 没图的颜色不要
+        if not colors:
             continue
         # 同一中文颜色名去重（例如两种黑色），保留第一张图
         uniq, names = [], set()
@@ -498,6 +501,8 @@ def main():
     for brand, (base, group, style) in SHOPIFY.items():
         try:
             items = scrape_shopify(brand, base, group, style)
+            if not items and brand in ITALIST_BRANDS:
+                raise RuntimeError("官网没有可用商品")
             products.extend(items)
             status[brand] = {"ok": True, "count": len(items)}
             print(f"{brand}: {len(items)}")
@@ -516,7 +521,7 @@ def main():
             print(f"{brand} 官网失败: {e}", file=sys.stderr)
         time.sleep(2)
     for brand, (cols, group, style) in ITALIST_BRANDS.items():
-        if brand in status:   # 官网已经抓到了，不用 italist
+        if status.get(brand, {}).get("ok"):   # 官网已经抓到了，不用 italist
             continue
         try:
             items = scrape_shopify(brand, ITALIST, group, style, collections=cols, source="italist",
