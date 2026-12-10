@@ -731,8 +731,44 @@ def main():
                     st["stale"] = True
         except Exception:  # noqa: BLE001
             pass
+    # ---------- 累积：以前抓到的商品都保留，只新增当天新出现的 ----------
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    prev_items = []
+    if os.path.exists(prev_path):
+        try:
+            prev_items = json.load(open(prev_path, encoding="utf-8")).get("products", [])
+        except Exception:  # noqa: BLE001
+            prev_items = []
+    prev_by_id = {p["id"]: p for p in prev_items}
+    seen, merged = set(), []
+    for p in products:
+        if p["id"] in seen:
+            continue
+        seen.add(p["id"])
+        p["firstSeen"] = prev_by_id.get(p["id"], {}).get("firstSeen") or today
+        merged.append(p)
+    new_today = sum(1 for p in merged if p["firstSeen"] == today and p["id"] not in prev_by_id)
+    configured = set(SHOPIFY) | set(ITALIST_BRANDS) | set(JSONLD_SITES) | set(JEWELRY_SHOPIFY) | {"CELFORD"}
+    for p in prev_items:
+        if p["id"] in seen or p["brand"] not in configured:
+            continue
+        # 旧商品也按现在的规则过一遍（例如某品牌只要衣服、配饰只要首饰和围巾）
+        if p["category"] in SKIP_CATEGORY.get(p["brand"], ()):
+            continue
+        if p["category"] == "ACCESSORY" and not accessory_ok(p["name"]):
+            continue
+        if not any(c.get("image") for c in p.get("colors", [])):
+            continue
+        p.setdefault("firstSeen", p.get("releaseDate") or today)
+        seen.add(p["id"])
+        merged.append(p)
+    products = merged
+    for b in status:
+        status[b]["total"] = sum(1 for p in products if p["brand"] == b)
+    print(f"累积 {len(products)} 件，今天新增 {new_today} 件")
     data = {
         "version": 1,
+        "newToday": new_today,
         "generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "brands": status,
         "products": products,
