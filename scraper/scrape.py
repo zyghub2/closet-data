@@ -78,6 +78,8 @@ MENS = re.compile(r"\b(men|mens|men's|man|menswear|homme|uomo|male)\b", re.I)
 WOMENS = re.compile(r"\b(women|womens|women's|woman|womenswear|femme|donna|ladies|female|gender:women|gender women)\b", re.I)
 
 KIND_ZH = [
+    (r"ワンピース|ドレス", "连衣裙"), (r"ブラウス", "衬衫"), (r"カーディガン", "开衫"), (r"ニット|セーター|プルオーバー", "针织衫"),
+    (r"ジャケット", "夹克"), (r"コート", "大衣"), (r"スカート", "半身裙"), (r"パンツ", "长裤"), (r"バッグ", "手袋"),
     (r"trench", "风衣"), (r"blazer", "西装外套"), (r"parka|anorak", "派克大衣"), (r"bomber", "飞行员夹克"),
     (r"gilet|vest", "马甲"), (r"cape", "斗篷"), (r"coat", "大衣"), (r"jacket", "夹克"),
     (r"cardigan", "开衫"), (r"turtleneck", "高领毛衣"), (r"sweater|pullover|jumper|knit", "针织衫"),
@@ -594,6 +596,61 @@ def scrape_jsonld(brand, base, paths, group, style):
     return merge_colorways(out)[:KEEP_PER_BRAND]
 
 
+def scrape_celford():
+    """CELFORD 官网（w2 商城）新品列表页：按商品编号把各颜色合并成一件"""
+    base = "https://celford.com"
+    s = requests.Session()
+    s.headers.update({**H, "Accept": "text/html"})
+    groups, order = {}, []
+    for page in (1, 2, 3):
+        r = s.get(f"{base}/Form/Product/ProductList.aspx",
+                  params={"shop": "", "bid": "", "cicon": "", "swrd": "", "cat": "", "udns": "2", "sort": "07", "pno": page}, timeout=30)
+        r.raise_for_status()
+        t = r.text
+        parts = re.split(r'(?=<a[^>]+href="/Form/Product/ProductDetail\.aspx\?shop=0&amp;pid=)', t)
+        for part in parts[1:]:
+            m = re.match(r'<a[^>]+href="(/Form/Product/ProductDetail\.aspx\?shop=0&amp;pid=(\w+)&amp;vid=(\w+))"', part)
+            img = re.search(r'data-src="(https://[^"]+_L\.jpg)"', part[:3000])
+            alt = re.search(r'alt="([^"]+)"', part[:3000])
+            if not m or not img or not alt:
+                continue
+            url, pid, vid = html.unescape(m.group(1)), m.group(2), m.group(3)
+            price = re.search(r'(?:&yen;|¥|￥)\s*([0-9]{1,3}(?:,[0-9]{3})+)|([0-9]{1,3}(?:,[0-9]{3})+)\s*円', part[:6000])
+            g = groups.get(pid)
+            if g is None:
+                g = groups[pid] = {"name": html.unescape(alt.group(1)), "url": base + url, "imgs": [], "price": None}
+                order.append(pid)
+            if img.group(1) not in g["imgs"]:
+                g["imgs"].append(img.group(1))
+            if price and not g["price"]:
+                g["price"] = int((price.group(1) or price.group(2)).replace(",", ""))
+        time.sleep(1.5)
+    out, now = [], int(time.time() * 1000)
+    for i, pid in enumerate(order):
+        g = groups[pid]
+        name = g["name"]
+        cat = None
+        for c, rx in CATEGORY_RULES:
+            if re.search(rx, name, re.I):
+                cat = c
+                break
+        if not cat or SKIP.search(name) or (cat == "ACCESSORY" and not accessory_ok(name)):
+            continue
+        colors = [{"name": "默认" if k == 0 else f"默认{k + 1}", "nameEn": "", "hex": "#CDBFAE", "image": u}
+                  for k, u in enumerate(g["imgs"][:6])]
+        out.append({
+            "id": int(hashlib.md5(("CELFORD" + pid).encode()).hexdigest()[:13], 16),
+            "brand": "CELFORD", "group": "B", "category": cat, "name": name,
+            "kind": first_match(KIND_ZH, name, "") or CAT_ZH[cat], "style": "日系名媛",
+            "material": first_match(MATERIAL_ZH, name, ""), "fit": " · ".join(all_matches(FIT_ZH, name, 2)),
+            "details": " · ".join(all_matches(DETAIL_ZH, name, 3)),
+            "colors": colors, "price": g["price"], "currency": "JPY",
+            "url": g["url"], "source": "official", "releaseDate": None,
+            "publishedAt": now - i * 60_000,
+        })
+    return out[:KEEP_PER_BRAND]
+
+
 def strip_brand(title, vendor):
     """italist 的商品名带品牌前缀：「Max Mara Gradi Coat — Beige」→「Gradi Coat — Beige」"""
     for v in sorted({vendor, "Polo Ralph Lauren", "Ralph Lauren Collection", "Ralph Lauren", "S Max Mara", "Sportmax", "'S Max Mara", "Weekend Max Mara", "Max Mara"}, key=len, reverse=True):
@@ -616,6 +673,14 @@ def main():
             status[brand] = {"ok": False, "count": 0, "error": f"{type(e).__name__}: {e}"[:200]}
             print(f"{brand}: FAILED {e}", file=sys.stderr)
         time.sleep(2)
+    try:
+        items = scrape_celford()
+        products.extend(items)
+        status["CELFORD"] = {"ok": True, "count": len(items)}
+        print(f"CELFORD: {len(items)}")
+    except Exception as e:  # noqa: BLE001
+        status["CELFORD"] = {"ok": False, "count": 0, "error": f"{type(e).__name__}: {e}"[:200]}
+    time.sleep(2)
     for brand, (base, style) in JEWELRY_SHOPIFY.items():
         try:
             items = scrape_jewelry_shopify(brand, base, style)
