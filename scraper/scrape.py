@@ -230,8 +230,13 @@ def sized(src, w=700):
     return src + ("&" if "?" in src else "?") + f"width={w}"
 
 
+BAG_WORD = re.compile(r"\bbag\b|\btote\b|clutch|バッグ|トート|ポーチ|クラッチ", re.I)
+
+
 def categorize(p):
     title = p.get("title") or ""
+    if BAG_WORD.search(title) and not SKIP.search(title):
+        return "BAG"
     ptype = p.get("product_type") or ""
     if SKIP.search(ptype) or SKIP.search(title):
         return None
@@ -615,7 +620,7 @@ def scrape_celford():
             if not m or not img or not alt:
                 continue
             url, pid, vid = html.unescape(m.group(1)), m.group(2), m.group(3)
-            price = re.search(r'(?:&yen;|¥|￥)\s*([0-9]{1,3}(?:,[0-9]{3})+)|([0-9]{1,3}(?:,[0-9]{3})+)\s*円', part[:6000])
+            price = re.search(r'(?:&yen;|¥|￥)\s*(?:<[^>]+>\s*)*([0-9]{1,3}(?:,[0-9]{3})+)|([0-9]{1,3}(?:,[0-9]{3})+)\s*(?:<[^>]+>\s*)*円', part[:8000])
             g = groups.get(pid)
             if g is None:
                 g = groups[pid] = {"name": html.unescape(alt.group(1)), "url": base + url, "imgs": [], "price": None}
@@ -629,8 +634,8 @@ def scrape_celford():
     for i, pid in enumerate(order):
         g = groups[pid]
         name = g["name"]
-        cat = None
-        for c, rx in CATEGORY_RULES:
+        cat = "BAG" if BAG_WORD.search(name) else None
+        for c, rx in ([] if cat else CATEGORY_RULES):
             if re.search(rx, name, re.I):
                 cat = c
                 break
