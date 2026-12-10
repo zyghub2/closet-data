@@ -52,7 +52,7 @@ ITALIST_STRICT = {"Fred Perry"}
 
 # 官网新品页（页面里有 JSON-LD 商品数据）
 JSONLD_SITES = {
-    "Tory Burch": ("https://www.toryburch.jp", ["/ja-jp/clothing/new-arrivals/", "/ja-jp/handbags/new-arrivals/", "/ja-jp/jewelry/new-arrivals/"], "A", "美式轻奢"),
+    # Tory Burch 官网的图片服务器不让 App 直接加载，改用 italist（见 ITALIST_BRANDS）
 }
 ITALIST_KEEP = 60
 
