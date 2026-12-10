@@ -240,6 +240,91 @@ def categorize(p):
     return None
 
 
+# ---------- 高级珠宝（App 里单独的「珠宝」页） ----------
+JEWELRY_SHOPIFY = {
+    "Chaumet": ("https://www.chaumet.com", "法式高级珠宝"),
+}
+JEWELRY_RULES = [
+    ("BROOCH", r"brooch|broche|ブローチ"),
+    ("EARRING", r"earring|ear ring|boucles|stud|hoop|ear cuff|ピアス|イヤリング"),
+    ("NECKLACE", r"necklace|pendant|collier|choker|chain|sautoir|ネックレス|ペンダント"),
+    ("BRACELET", r"bracelet|bangle|cuff|ブレスレット|バングル"),
+    ("RING", r"\bring|bague|band\b|alliance|solitaire|リング|指輪"),
+]
+JEWELRY_SKIP = re.compile(r"watch|montre|clock|tiara|diadem|gift card|card holder|cufflink|time", re.I)
+METALS = [  # (正则, 中文, hex)
+    (r"white gold|or blanc|ホワイトゴールド", "白金", "#E3E1DC"),
+    (r"rose gold|pink gold|or rose|ピンクゴールド", "玫瑰金", "#E3B8A6"),
+    (r"yellow gold|or jaune|イエローゴールド", "黄金", "#D8B04C"),
+    (r"platinum|platine|プラチナ", "铂金", "#D9D9D6"),
+    (r"silver|argent|シルバー", "银色", "#C9CACC"),
+]
+GEMS_ZH = [
+    (r"diamond|diamant|ダイヤ", "钻石"), (r"pearl|perle|パール", "珍珠"), (r"emerald|émeraude|エメラルド", "祖母绿"),
+    (r"sapphire|saphir|サファイア", "蓝宝石"), (r"ruby|rubis|ルビー", "红宝石"), (r"onyx", "缟玛瑙"),
+    (r"mother-of-pearl|nacre", "珍珠母贝"), (r"malachite", "孔雀石"), (r"lapis", "青金石"), (r"spinel", "尖晶石"),
+]
+KIND_JEWELRY = {"RING": "戒指", "NECKLACE": "项链", "EARRING": "耳环", "BRACELET": "手链", "BROOCH": "胸针"}
+
+
+def jewelry_type(p):
+    text = (p.get("title") or "") + " " + (p.get("product_type") or "") + " " + " ".join(p.get("tags") or [])
+    if JEWELRY_SKIP.search((p.get("title") or "") + " " + (p.get("product_type") or "")):
+        return None
+    for cat, rx in JEWELRY_RULES:
+        if re.search(rx, text, re.I):
+            return cat
+    return None
+
+
+def scrape_jewelry_shopify(brand, base, style):
+    s = requests.Session()
+    s.headers.update(H)
+    currency = None
+    try:
+        currency = s.get(base + "/cart.js", timeout=20).json().get("currency")
+    except Exception:  # noqa: BLE001
+        pass
+    raw = []
+    for page in range(1, MAX_PAGES + 1):
+        r = s.get(f"{base}/products.json", params={"limit": 250, "page": page}, timeout=30)
+        r.raise_for_status()
+        items = r.json().get("products", [])
+        raw.extend(items)
+        time.sleep(1.5)
+        if len(items) < 250:
+            break
+    out = []
+    for p in raw:
+        cat = jewelry_type(p)
+        images = p.get("images") or []
+        if not cat or not images:
+            continue
+        variants = p.get("variants") or [{}]
+        try:
+            price = round(float(variants[0].get("price") or 0))
+        except ValueError:
+            price = 0
+        text = (p.get("title") or "") + " " + clean_html(p.get("body_html"))[:800]
+        metals = [(zh, hx) for rx, zh, hx in METALS if re.search(rx, text, re.I)] or [("金色", "#D8B04C")]
+        zh, hx = metals[0]
+        gems = all_matches(GEMS_ZH, text, 3)
+        published = p.get("published_at") or p.get("created_at") or ""
+        out.append({
+            "id": int(p["id"]), "brand": brand, "group": "J", "category": cat,
+            "name": p.get("title") or "",
+            "kind": KIND_JEWELRY[cat], "style": style,
+            "material": " ".join([zh] + gems[:1]),
+            "fit": "", "details": " · ".join(gems),
+            "colors": [{"name": zh, "nameEn": zh, "hex": hx, "image": sized(images[0]["src"], 800)}],
+            "price": price or None, "currency": currency or "",
+            "url": f"{base}/products/{p.get('handle')}", "source": "official",
+            "releaseDate": published[:10] or None, "publishedAt": to_epoch_ms(published),
+        })
+    out.sort(key=lambda x: x["publishedAt"], reverse=True)
+    return out[:120]
+
+
 # 同时卖男装的品牌：必须有明确的女装标记才收
 MIXED_GENDER = {"The Row", "Karl Lagerfeld", "Issey Miyake"}
 # 某些品牌不要的分类
@@ -521,6 +606,15 @@ def main():
         except Exception as e:  # noqa: BLE001
             status[brand] = {"ok": False, "count": 0, "error": f"{type(e).__name__}: {e}"[:200]}
             print(f"{brand}: FAILED {e}", file=sys.stderr)
+        time.sleep(2)
+    for brand, (base, style) in JEWELRY_SHOPIFY.items():
+        try:
+            items = scrape_jewelry_shopify(brand, base, style)
+            products.extend(items)
+            status[brand] = {"ok": True, "count": len(items), "kind": "jewelry"}
+            print(f"{brand} (珠宝): {len(items)}")
+        except Exception as e:  # noqa: BLE001
+            status[brand] = {"ok": False, "count": 0, "kind": "jewelry", "error": f"{type(e).__name__}: {e}"[:200]}
         time.sleep(2)
     for brand, (base, paths, group, style) in JSONLD_SITES.items():
         try:
