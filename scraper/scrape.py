@@ -334,10 +334,18 @@ JEWELRY_SCARF = re.compile(r"earring|necklace|bracelet|bangle|\bring\b|rings\b|b
                            r"scarf|scarves|stole|shawl|foulard|muffler|ピアス|イヤリング|ネックレス|ブレスレット|リング|ブローチ|ジュエリー|スカーフ|ストール|マフラー", re.I)
 
 
+NOT_JEWELRY = re.compile(r"belt|\bcap\b|hat\b|beanie|glove|mitten|sunglass|eyewear|keyring|key ring|charm|hair|clip|socks?\b|tights|umbrella|phone|case|card holder|ベルト|帽子|キャップ|手袋|サングラス", re.I)
+
+
 def accessory_ok(p_or_name):
     if isinstance(p_or_name, str):
-        return bool(JEWELRY_SCARF.search(p_or_name))
-    return bool(JEWELRY_SCARF.search((p_or_name.get("title") or "") + " " + (p_or_name.get("product_type") or "")))
+        return bool(JEWELRY_SCARF.search(p_or_name)) and not NOT_JEWELRY.search(p_or_name)
+    title = p_or_name.get("title") or ""
+    if JEWELRY_SCARF.search(title):
+        return True
+    if NOT_JEWELRY.search(title):
+        return False
+    return bool(JEWELRY_SCARF.search(p_or_name.get("product_type") or ""))
 
 
 def is_womens(p, brand="", strict=False):
