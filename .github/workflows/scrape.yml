@@ -24,6 +24,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install requests
+      - run: python scraper/debug_jewelry.py || true
       - run: python scraper/scrape.py
       - name: Commit data
         run: |

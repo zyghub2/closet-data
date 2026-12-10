@@ -34,7 +34,6 @@ ITALIST_BRANDS = {
     # 品牌: (italist 女装分区, 风格分组, 风格关键词)
     "Ralph Lauren": (["ralph-lauren-collection-women", "ralph-lauren-women", "polo-ralph-lauren-women"], "A", "美式学院"),
     "Dior": (["dior-women"], "B", "法式优雅"),
-    "Vivienne Westwood": (["vivienne-westwood-women"], "C", "复古朋克"),
     "Celine": (["celine-women"], "C", "法式复古"),
     "Max Mara": (["max-mara-women", "s-max-mara-women", "sportmax-women", "weekend-max-mara-women"], "D", "极简高级"),
     "Brunello Cucinelli": (["brunello-cucinelli-women"], "D", "静奢"),
@@ -244,7 +243,16 @@ def categorize(p):
 # 同时卖男装的品牌：必须有明确的女装标记才收
 MIXED_GENDER = {"The Row", "Karl Lagerfeld", "Issey Miyake"}
 # 某些品牌不要的分类
-SKIP_CATEGORY = {"Jill Stuart": {"BAG"}}
+SKIP_CATEGORY = {"Jill Stuart": {"BAG", "ACCESSORY"}, "Tory Burch": {"BAG", "ACCESSORY"}}
+# 配饰只要首饰和围巾
+JEWELRY_SCARF = re.compile(r"earring|necklace|bracelet|bangle|\bring\b|rings\b|brooch|jewel|pendant|choker|anklet|\bcuff\b|"
+                           r"scarf|scarves|stole|shawl|foulard|muffler|ピアス|イヤリング|ネックレス|ブレスレット|リング|ブローチ|ジュエリー|スカーフ|ストール|マフラー", re.I)
+
+
+def accessory_ok(p_or_name):
+    if isinstance(p_or_name, str):
+        return bool(JEWELRY_SCARF.search(p_or_name))
+    return bool(JEWELRY_SCARF.search((p_or_name.get("title") or "") + " " + (p_or_name.get("product_type") or "")))
 
 
 def is_womens(p, brand="", strict=False):
@@ -359,6 +367,8 @@ def scrape_shopify(brand, base, group, style, collections=None, source="official
         cat = categorize(p)
         if not cat or cat in SKIP_CATEGORY.get(brand, ()):
             continue
+        if cat == "ACCESSORY" and not accessory_ok(p):
+            continue
         variants = p.get("variants") or []
         if not variants or not any(v.get("available", True) for v in variants):
             continue
@@ -459,7 +469,9 @@ def scrape_jsonld(brand, base, paths, group, style):
             if re.search(rx, name, re.I):
                 cat = cat_
                 break
-        if not cat or SKIP.search(name) or not it["img"]:
+        if not cat or SKIP.search(name) or not it["img"] or cat in SKIP_CATEGORY.get(brand, ()):
+            continue
+        if cat == "ACCESSORY" and not accessory_ok(name):
             continue
         cname = o.get("color") or title_color(name)
         zh, hx = color_info(cname)
