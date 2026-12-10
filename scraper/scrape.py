@@ -242,7 +242,7 @@ def categorize(p):
 
 # ---------- 高级珠宝（App 里单独的「珠宝」页） ----------
 JEWELRY_SHOPIFY = {
-    "Chaumet": ("https://www.chaumet.com", "法式高级珠宝"),
+    "Chaumet": ("https://www.chaumet.com/ja-jp", "法式高级珠宝"),  # 日本站：日文商品名、日元价格
 }
 JEWELRY_RULES = [
     ("BROOCH", r"brooch|broche|ブローチ"),
@@ -334,7 +334,7 @@ JEWELRY_SCARF = re.compile(r"earring|necklace|bracelet|bangle|\bring\b|rings\b|b
                            r"scarf|scarves|stole|shawl|foulard|muffler|ピアス|イヤリング|ネックレス|ブレスレット|リング|ブローチ|ジュエリー|スカーフ|ストール|マフラー", re.I)
 
 
-NOT_JEWELRY = re.compile(r"belt|\bcap\b|hat\b|beanie|glove|mitten|sunglass|eyewear|keyring|key ring|charm|hair|clip|socks?\b|tights|umbrella|phone|case|card holder|ベルト|帽子|キャップ|手袋|サングラス", re.I)
+NOT_JEWELRY = re.compile(r"belt|\btie\b|\bcap\b|hat\b|beanie|glove|mitten|sunglass|eyewear|keyring|key ring|charm|hair|clip|socks?\b|tights|umbrella|phone|case|card holder|ベルト|帽子|キャップ|手袋|サングラス", re.I)
 
 
 def accessory_ok(p_or_name):
