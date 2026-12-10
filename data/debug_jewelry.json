@@ -1,212 +1,23 @@
 {
- "https://www.cartier.com/ja-jp/": {
-  "status": 403,
-  "final": "https://www.cartier.com/ja-jp/",
-  "len": 383,
-  "jsonld_product": 0,
-  "shopify": false,
-  "sfcc": false,
-  "next": false,
-  "bot": true,
-  "links": [],
-  "sitemap": "ERR"
- },
- "https://www.cartier.com/en-us/jewelry/": {
-  "status": 403,
-  "final": "https://www.cartier.com/en-us/jewelry/",
-  "len": 395,
-  "jsonld_product": 0,
-  "shopify": false,
-  "sfcc": false,
-  "next": false,
-  "bot": true,
-  "links": [],
-  "sitemap": "ERR"
- },
- "https://www.vancleefarpels.com/jp/ja/": {
-  "status": 403,
-  "final": "https://www.vancleefarpels.com/jp/ja/",
-  "len": 390,
-  "jsonld_product": 0,
-  "shopify": false,
-  "sfcc": false,
-  "next": false,
-  "bot": true,
-  "links": [],
-  "sitemap": [
-   403,
-   []
-  ]
- },
- "https://www.vancleefarpels.com/us/en/": {
-  "status": 403,
-  "final": "https://www.vancleefarpels.com/us/en/",
-  "len": 390,
-  "jsonld_product": 0,
-  "shopify": false,
-  "sfcc": false,
-  "next": false,
-  "bot": true,
-  "links": [],
-  "sitemap": [
-   403,
-   []
-  ]
- },
- "https://www.chaumet.com/jp_ja": {
+ "cat_links": [
+  "/ja-jp/articles/products/new-creations-watches-and-wonders-2025.html"
+ ],
+ "/ja-jp/articles/products/new-creations-watches-and-wonders-2025.html": {
   "status": 200,
-  "final": "https://www.chaumet.com/ja-jp",
-  "len": 589561,
-  "jsonld_product": 0,
-  "shopify": true,
-  "sfcc": false,
-  "next": false,
-  "bot": true,
-  "links": [
-   "/ja-jp/collections/bridal-engagement-rings",
-   "/ja-jp/collections/high-jewellery",
-   "/ja-jp/collections/high-jewellery-precious-nature",
-   "/ja-jp/collections/high-jewellery-royals",
-   "/ja-jp/collections/high-jewellery-watches",
-   "/ja-jp/collections/jewellery-bee-de-chaumet",
-   "/ja-jp/collections/jewellery-bracelets",
-   "/ja-jp/collections/jewellery-brooches",
-   "/ja-jp/collections/jewellery-earrings",
-   "/ja-jp/collections/jewellery-josephine",
-   "/ja-jp/collections/jewellery-liens",
-   "/ja-jp/collections/jewellery-nature",
-   "/ja-jp/collections/jewellery-necklaces-pendants",
-   "/ja-jp/collections/jewellery-rings",
-   "/ja-jp/pages/high-jewellery",
-   "/ja-jp/pages/how-to-choose-and-wear-your-engagement-ring",
-   "/ja-jp/pages/jewellery",
-   "/ja-jp/pages/jewels-by-nature",
-   "/ja-jp/products/acrostiches-bracelet"
-  ],
-  "sitemap": [
-   200,
-   [
-    "https://www.chaumet.com/sitemap_agentic_discovery.xml",
-    "https://www.chaumet.com/sitemap_products_1.xml?from=10107553284386&amp;to=15454466408738",
-    "https://www.chaumet.com/sitemap_pages_1.xml?from=160288768290&amp;to=167103365410",
-    "https://www.chaumet.com/sitemap_collections_1.xml?from=665371443490&amp;to=681094054178",
-    "https://www.chaumet.com/sitemap_blogs_1.xml",
-    "https://www.chaumet.com/sitemap_metaobject_pages_1.xml",
-    "https://www.chaumet.com/en-ae/sitemap_products_1.xml?from=10107553284386&amp;to=15454466408738",
-    "https://www.chaumet.com/en-ae/sitemap_pages_1.xml?from=160288768290&amp;to=167103365410"
-   ]
-  ],
-  "products_json": 200
- },
- "https://www.chaumet.com/us_en": {
-  "status": 200,
-  "final": "https://www.chaumet.com/en-us",
-  "len": 588481,
-  "jsonld_product": 0,
-  "shopify": true,
-  "sfcc": false,
-  "next": false,
-  "bot": true,
-  "links": [
-   "/en-us/collections/bridal-engagement-rings",
-   "/en-us/collections/high-jewellery",
-   "/en-us/collections/high-jewellery-precious-nature",
-   "/en-us/collections/high-jewellery-royals",
-   "/en-us/collections/high-jewellery-watches",
-   "/en-us/collections/jewellery-bee-de-chaumet",
-   "/en-us/collections/jewellery-bracelets",
-   "/en-us/collections/jewellery-brooches",
-   "/en-us/collections/jewellery-earrings",
-   "/en-us/collections/jewellery-josephine",
-   "/en-us/collections/jewellery-liens",
-   "/en-us/collections/jewellery-nature",
-   "/en-us/collections/jewellery-necklaces-pendants",
-   "/en-us/collections/jewellery-rings",
-   "/en-us/pages/high-jewellery",
-   "/en-us/pages/how-to-choose-and-wear-your-engagement-ring",
-   "/en-us/pages/jewellery",
-   "/en-us/pages/jewels-by-nature",
-   "/en-us/products/acrostiches-bracelet"
-  ],
-  "sitemap": [
-   200,
-   [
-    "https://www.chaumet.com/sitemap_agentic_discovery.xml",
-    "https://www.chaumet.com/sitemap_products_1.xml?from=10107553284386&amp;to=15454466408738",
-    "https://www.chaumet.com/sitemap_pages_1.xml?from=160288768290&amp;to=167103365410",
-    "https://www.chaumet.com/sitemap_collections_1.xml?from=665371443490&amp;to=681094054178",
-    "https://www.chaumet.com/sitemap_blogs_1.xml",
-    "https://www.chaumet.com/sitemap_metaobject_pages_1.xml",
-    "https://www.chaumet.com/en-ae/sitemap_products_1.xml?from=10107553284386&amp;to=15454466408738",
-    "https://www.chaumet.com/en-ae/sitemap_pages_1.xml?from=160288768290&amp;to=167103365410"
-   ]
-  ],
-  "products_json": 200
- },
- "https://www.boucheron.com/jp/": {
-  "status": 403,
-  "final": "https://www.boucheron.com/jp/",
-  "len": 378,
-  "jsonld_product": 0,
-  "shopify": false,
-  "sfcc": false,
-  "next": false,
-  "bot": true,
-  "links": [],
-  "sitemap": [
-   403,
-   []
+  "jsonld": 0,
+  "tiles": 0,
+  "pids": [],
+  "grid": [],
+  "imgs": [
+   "https://objects-prod.cdn.chopard.com/e_trim/dpr_auto,w_200,c_lpad,ar_1:1,g_center/c_lpad,w_300,e_sharpen:60/f_auto,q_auto:best/ProductsAssets/Web/95020-0171_01.png",
+   "https://objects-prod.cdn.chopard.com/e_trim/dpr_2,w_200,c_lpad,ar_1:1,g_center/c_lpad,w_300,e_sharpen:60/f_auto,q_auto:best/ProductsAssets/Web/95020-0171_01.png",
+   "https://objects-prod.cdn.chopard.com/e_trim/dpr_auto,w_140,c_lpad,ar_1:1,g_center/c_lpad,w_200,e_sharpen:60/f_auto,q_auto:best/ProductsAssets/Web/95020-0171_01.png"
   ]
  },
- "https://www.boucheron.com/us/": {
-  "status": 403,
-  "final": "https://www.boucheron.com/us/",
-  "len": 378,
-  "jsonld_product": 0,
-  "shopify": false,
-  "sfcc": false,
-  "next": false,
-  "bot": true,
-  "links": [],
-  "sitemap": [
-   403,
-   []
-  ]
- },
- "https://www.chopard.jp/": {
-  "status": 200,
-  "final": "https://www.chopard.com/ja-jp",
-  "len": 972458,
-  "jsonld_product": 0,
-  "shopify": false,
-  "sfcc": true,
-  "next": false,
-  "bot": true,
-  "links": [
-   "/ja-jp/articles/products/new-creations-watches-and-wonders-2025.html"
-  ],
-  "sitemap": [
-   404,
-   []
-  ]
- },
- "https://www.chopard.com/en-us/": {
-  "status": 200,
-  "final": "https://www.chopard.com/en-us/",
-  "len": 1006934,
-  "jsonld_product": 0,
-  "shopify": false,
-  "sfcc": true,
-  "next": false,
-  "bot": true,
-  "links": [
-   "/en-us/articles/products/new-creations-watches-and-wonders-2025.html",
-   "/en-us/bracelet/%4085A114-0000.html",
-   "/en-us/earrings/83A192-5001.html"
-  ],
-  "sitemap": [
-   404,
-   []
+ "pdp": {
+  "url": "/ja-jp/contact-us/contact.html",
+  "jsonld": [
+   "\n                {\n  \"@context\": \"https://schema.org/\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"name\": \"ホーム\",\n      \"item\": \"https://www.chopard.com/ja-jp\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"name\": \"お問い合わせ\"\n    }\n  ]\n}\n            </script>\n        \n        \n    \n    \n\n\n\n\n\n    <meta property=\"og:image\" content=\"https://objects-pprod.cdn.chopard.com/q_auto,f_auto,dpr_auto/c_fill,g_custom/Logos/Chopard_corporate_Logo_black\">\n\n\n<link rel=\"icon\" type=\"image/png\" href=\"/on/demandware.static/Sites-chopard-Site/-/default/dw7d815f9f/images/favicons/favicon-512x512.png\" sizes=\"512x512\" />\n<link rel=\"icon\" type=\"image/png\" href=\"/on/demandware.static/Sites-chopard-Site/-/default/dw5f4868dc/image"
   ]
  }
 }
