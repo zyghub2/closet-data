@@ -27,6 +27,7 @@ SHOPIFY = {
     "Karl Lagerfeld": ("https://www.karllagerfeld.com", "C", "时髦利落"),
     "Jill Stuart": ("https://mix.tokyo", "B", "甜美少女"),
     "Issey Miyake": ("https://www.isseymiyake.com", "C", "褶皱设计感"),
+    "eimy istoire": ("https://eimyistoire.com", "B", "日系名媛"),
 }
 # 官网拦截的品牌，改从 italist（意大利多品牌买手电商）的女装分区抓。价格和链接是 italist 的。
 ITALIST = "https://www.italist.com"
